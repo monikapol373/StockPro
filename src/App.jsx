@@ -22,6 +22,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import SmartReorder from "./pages/SmartReorder";
 import UserManagement from "./pages/UserManagement";
 import AuditLog from "./pages/AuditLog";
+import CustomerPortal from "./pages/CustomerPortal";
 
 const App = () => {
   return (
@@ -29,6 +30,7 @@ const App = () => {
       <Route path="/welcome" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/track" element={<CustomerPortal />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>

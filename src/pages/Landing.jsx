@@ -7,7 +7,8 @@ const T = {
     words: ["Inventory.", "Production.", "Suppliers.", "Orders.", "Growth."],
     tagline: "NEXT-GEN INVENTORY INTELLIGENCE",
     headline1: "Control Your",
-    subtext: "Connect raw materials, suppliers, production and customer orders in one intelligent platform. See every problem before it becomes a crisis.",
+    subtext:
+      "Connect raw materials, suppliers, production and customer orders in one intelligent platform. See every problem before it becomes a crisis.",
     explore: "Explore Platform",
     exploreFeatures: "Explore Features",
     getStarted: "Get Started ↗",
@@ -21,23 +22,31 @@ const T = {
     inv01: "01 / 05 — INVENTORY",
     inv_h: "Intelligence.",
     inv_p: "Track. Manage. Optimize.",
-    inv_sm: "Interactive stock visualization. Every cube represents a product, every movement updates your inventory.",
+    inv_sm:
+      "Interactive stock visualization. Every cube represents a product, every movement updates your inventory.",
     inv_btn: "Explore Inventory →",
     prod01: "02 / 05 — PRODUCTION",
     prod_h: "Automation.",
     prod_p: "Automate. Accelerate. Scale.",
-    prod_sm: "Watch your production pipeline with real-time progress tracking and smart manufacturing insights.",
+    prod_sm:
+      "Watch your production pipeline with real-time progress tracking and smart manufacturing insights.",
     prod_btn: "Explore Production →",
     supply01: "03 / 05 — SUPPLY CHAIN",
     supply_h: "One connected",
     supply_h2: "ecosystem.",
     supply_p: "Connect. Collaborate. Deliver.",
-    supplyNodes: [["🏭", "Suppliers", "Procurement"], ["📦", "Inventory", "Stock Management"], ["⚙️", "Production", "Manufacturing"], ["🚚", "Orders", "Delivery"]],
+    supplyNodes: [
+      ["🏭", "Suppliers", "Procurement"],
+      ["📦", "Inventory", "Stock Management"],
+      ["⚙️", "Production", "Manufacturing"],
+      ["🚚", "Orders", "Delivery"],
+    ],
     ai01: "04 / 05 — AI ASSISTANT",
     ai_h: "Meet your",
     ai_h2: "AI Assistant.",
     ai_p: "Ask. Analyze. Act.",
-    ai_sm: "Get intelligent insights, demand forecasts and operational recommendations.",
+    ai_sm:
+      "Get intelligent insights, demand forecasts and operational recommendations.",
     ai_activate: "Activate AI →",
     ai_deactivate: "Deactivate AI →",
     feat01: "05 / 05 — PLATFORM FEATURES",
@@ -45,31 +54,88 @@ const T = {
     feat_h2: "needs.",
     feat_p: "Powerful tools designed for modern manufacturing workflows.",
     features: [
-      { icon: "📦", title: "Live Inventory", text: "Real-time stock tracking with every movement recorded.", color: "#00c8ff" },
-      { icon: "🏭", title: "BOM & Production", text: "Build smarter with complete production visibility.", color: "#a78bfa" },
-      { icon: "⚡", title: "Impact Alerts", text: "Find shortages before they affect customer orders.", color: "#ff9d42" },
-      { icon: "🚚", title: "Supplier Risk", text: "Track supplier performance and delivery reliability.", color: "#00e5a0" },
-      { icon: "📊", title: "Smart Reports", text: "PDF, Excel, GST invoices and business analytics.", color: "#ed70e8" },
-      { icon: "🔍", title: "Bottleneck Detection", text: "Identify operational bottlenecks instantly.", color: "#818cf8" },
+      {
+        icon: "📦",
+        title: "Live Inventory",
+        text: "Real-time stock tracking with every movement recorded.",
+        color: "#00c8ff",
+      },
+      {
+        icon: "🏭",
+        title: "BOM & Production",
+        text: "Build smarter with complete production visibility.",
+        color: "#a78bfa",
+      },
+      {
+        icon: "⚡",
+        title: "Impact Alerts",
+        text: "Find shortages before they affect customer orders.",
+        color: "#ff9d42",
+      },
+      {
+        icon: "🚚",
+        title: "Supplier Risk",
+        text: "Track supplier performance and delivery reliability.",
+        color: "#00e5a0",
+      },
+      {
+        icon: "📊",
+        title: "Smart Reports",
+        text: "PDF, Excel, GST invoices and business analytics.",
+        color: "#ed70e8",
+      },
+      {
+        icon: "🔍",
+        title: "Bottleneck Detection",
+        text: "Identify operational bottlenecks instantly.",
+        color: "#818cf8",
+      },
     ],
     how_num: "HOW IT WORKS",
     how_h: "Three steps.",
     how_h2: "Total control.",
     steps: [
-      { n: "01", icon: "🗂️", title: "Set up your stock", text: "Add products, suppliers and bills of materials." },
-      { n: "02", icon: "⚙️", title: "Run operations", text: "Manage orders, production and dispatch." },
-      { n: "03", icon: "🎯", title: "Act on insights", text: "Use alerts and analytics to make smarter decisions." },
+      {
+        n: "01",
+        icon: "🗂️",
+        title: "Set up your stock",
+        text: "Add products, suppliers and bills of materials.",
+      },
+      {
+        n: "02",
+        icon: "⚙️",
+        title: "Run operations",
+        text: "Manage orders, production and dispatch.",
+      },
+      {
+        n: "03",
+        icon: "🎯",
+        title: "Act on insights",
+        text: "Use alerts and analytics to make smarter decisions.",
+      },
     ],
     about_num: "ABOUT STOCKPRO",
     about_h: "Built to remove the",
     about_h2: "guesswork.",
-    about_p: "Small factories often discover shortages when customer orders are already late. StockPro connects every part of your operation so you stay one step ahead.",
-    about_points: ["One connected flow from supplier to customer", "Explainable alerts — no black box", "PDF, Excel & GST reports built in", "Multi-user roles — Admin, Manager, Staff", "Real-time sync across devices"],
+    about_p:
+      "Small factories often discover shortages when customer orders are already late. StockPro connects every part of your operation so you stay one step ahead.",
+    about_points: [
+      "One connected flow from supplier to customer",
+      "Explainable alerts — no black box",
+      "PDF, Excel & GST reports built in",
+      "Multi-user roles — Admin, Manager, Staff",
+      "Real-time sync across devices",
+    ],
     contact_num: "CONTACT",
     contact_h: "Let's build something",
     contact_h2: "great.",
-    contact_p: "Have a question or want to collaborate? We'd love to hear from you.",
-    contactInfo: [["✉", "Email", "polmonika7@gmail.com"], ["⌖", "Location", "Pune, Maharashtra, India"], ["◷", "Hours", "Mon–Sat, 9 AM to 6 PM"]],
+    contact_p:
+      "Have a question or want to collaborate? We'd love to hear from you.",
+    contactInfo: [
+      ["✉", "Email", "polmonika7@gmail.com"],
+      ["⌖", "Location", "Pune, Maharashtra, India"],
+      ["◷", "Hours", "Mon–Sat, 9 AM to 6 PM"],
+    ],
     name_ph: "Your name",
     email_ph: "Your email",
     msg_ph: "Your message",
@@ -80,7 +146,8 @@ const T = {
     cta_num: "READY FOR THE NEXT LEVEL?",
     cta_h: "Take control of your",
     cta_h2: "entire operation.",
-    cta_p: "Everything connected. Every decision smarter. Every operation under control.",
+    cta_p:
+      "Everything connected. Every decision smarter. Every operation under control.",
     footer_p: "Inventory and manufacturing control for modern businesses.",
     footer_platform: "Platform",
     footer_account: "Account",
@@ -89,13 +156,19 @@ const T = {
     footer_about: "About",
     footer_contact: "Contact",
     footer_copy: `© ${new Date().getFullYear()} StockPro · Industrial Operations Platform · Made with ❤️ in Pune`,
-    navLinks: [["features", "Features"], ["how-it-works", "How it works"], ["about", "About"], ["contact", "Contact"]],
+    navLinks: [
+      ["features", "Features"],
+      ["how-it-works", "How it works"],
+      ["about", "About"],
+      ["contact", "Contact"],
+    ],
   },
   hi: {
     words: ["इन्वेंटरी।", "उत्पादन।", "सप्लायर।", "ऑर्डर।", "विकास।"],
     tagline: "नेक्स्ट-जेन इन्वेंटरी इंटेलिजेंस",
     headline1: "नियंत्रण करें अपना",
-    subtext: "कच्चे माल, सप्लायर, उत्पादन और ग्राहक ऑर्डर को एक स्मार्ट प्लेटफॉर्म में जोड़ें। हर समस्या को संकट बनने से पहले देखें।",
+    subtext:
+      "कच्चे माल, सप्लायर, उत्पादन और ग्राहक ऑर्डर को एक स्मार्ट प्लेटफॉर्म में जोड़ें। हर समस्या को संकट बनने से पहले देखें।",
     explore: "प्लेटफॉर्म देखें",
     exploreFeatures: "फीचर्स देखें",
     getStarted: "शुरू करें ↗",
@@ -109,7 +182,8 @@ const T = {
     inv01: "01 / 05 — इन्वेंटरी",
     inv_h: "इंटेलिजेंस।",
     inv_p: "ट्रैक। प्रबंधन। ऑप्टिमाइज़।",
-    inv_sm: "इंटरएक्टिव स्टॉक विज़ुअलाइज़ेशन। हर क्यूब एक उत्पाद है, हर मूवमेंट आपका इन्वेंटरी अपडेट करता है।",
+    inv_sm:
+      "इंटरएक्टिव स्टॉक विज़ुअलाइज़ेशन। हर क्यूब एक उत्पाद है, हर मूवमेंट आपका इन्वेंटरी अपडेट करता है।",
     inv_btn: "इन्वेंटरी देखें →",
     prod01: "02 / 05 — उत्पादन",
     prod_h: "ऑटोमेशन।",
@@ -120,7 +194,12 @@ const T = {
     supply_h: "एक जुड़ा हुआ",
     supply_h2: "इकोसिस्टम।",
     supply_p: "जोड़ें। सहयोग करें। डिलीवर करें।",
-    supplyNodes: [["🏭", "सप्लायर", "खरीद"], ["📦", "इन्वेंटरी", "स्टॉक प्रबंधन"], ["⚙️", "उत्पादन", "निर्माण"], ["🚚", "ऑर्डर", "डिलीवरी"]],
+    supplyNodes: [
+      ["🏭", "सप्लायर", "खरीद"],
+      ["📦", "इन्वेंटरी", "स्टॉक प्रबंधन"],
+      ["⚙️", "उत्पादन", "निर्माण"],
+      ["🚚", "ऑर्डर", "डिलीवरी"],
+    ],
     ai01: "04 / 05 — AI असिस्टेंट",
     ai_h: "मिलिए अपने",
     ai_h2: "AI असिस्टेंट से।",
@@ -133,31 +212,87 @@ const T = {
     feat_h2: "जरूरत।",
     feat_p: "आधुनिक विनिर्माण के लिए शक्तिशाली टूल्स।",
     features: [
-      { icon: "📦", title: "लाइव इन्वेंटरी", text: "हर मूवमेंट रिकॉर्ड के साथ रियल-टाइम स्टॉक ट्रैकिंग।", color: "#00c8ff" },
-      { icon: "🏭", title: "BOM और उत्पादन", text: "पूर्ण उत्पादन दृश्यता के साथ स्मार्ट निर्माण।", color: "#a78bfa" },
-      { icon: "⚡", title: "इम्पैक्ट अलर्ट", text: "कमी को ग्राहक ऑर्डर प्रभावित करने से पहले खोजें।", color: "#ff9d42" },
-      { icon: "🚚", title: "सप्लायर रिस्क", text: "सप्लायर प्रदर्शन और डिलीवरी विश्वसनीयता ट्रैक करें।", color: "#00e5a0" },
-      { icon: "📊", title: "स्मार्ट रिपोर्ट", text: "PDF, Excel, GST इनवॉइस और बिजनेस एनालिटिक्स।", color: "#ed70e8" },
-      { icon: "🔍", title: "बॉटलनेक डिटेक्शन", text: "ऑपरेशनल बाधाओं को तुरंत पहचानें।", color: "#818cf8" },
+      {
+        icon: "📦",
+        title: "लाइव इन्वेंटरी",
+        text: "हर मूवमेंट रिकॉर्ड के साथ रियल-टाइम स्टॉक ट्रैकिंग।",
+        color: "#00c8ff",
+      },
+      {
+        icon: "🏭",
+        title: "BOM और उत्पादन",
+        text: "पूर्ण उत्पादन दृश्यता के साथ स्मार्ट निर्माण।",
+        color: "#a78bfa",
+      },
+      {
+        icon: "⚡",
+        title: "इम्पैक्ट अलर्ट",
+        text: "कमी को ग्राहक ऑर्डर प्रभावित करने से पहले खोजें।",
+        color: "#ff9d42",
+      },
+      {
+        icon: "🚚",
+        title: "सप्लायर रिस्क",
+        text: "सप्लायर प्रदर्शन और डिलीवरी विश्वसनीयता ट्रैक करें।",
+        color: "#00e5a0",
+      },
+      {
+        icon: "📊",
+        title: "स्मार्ट रिपोर्ट",
+        text: "PDF, Excel, GST इनवॉइस और बिजनेस एनालिटिक्स।",
+        color: "#ed70e8",
+      },
+      {
+        icon: "🔍",
+        title: "बॉटलनेक डिटेक्शन",
+        text: "ऑपरेशनल बाधाओं को तुरंत पहचानें।",
+        color: "#818cf8",
+      },
     ],
     how_num: "यह कैसे काम करता है",
     how_h: "तीन चरण।",
     how_h2: "पूरा नियंत्रण।",
     steps: [
-      { n: "01", icon: "🗂️", title: "स्टॉक सेट करें", text: "उत्पाद, सप्लायर और BOM जोड़ें।" },
-      { n: "02", icon: "⚙️", title: "ऑपरेशन चलाएं", text: "ऑर्डर, उत्पादन और डिस्पैच प्रबंधित करें।" },
-      { n: "03", icon: "🎯", title: "इनसाइट पर काम करें", text: "स्मार्ट निर्णय के लिए अलर्ट और एनालिटिक्स उपयोग करें।" },
+      {
+        n: "01",
+        icon: "🗂️",
+        title: "स्टॉक सेट करें",
+        text: "उत्पाद, सप्लायर और BOM जोड़ें।",
+      },
+      {
+        n: "02",
+        icon: "⚙️",
+        title: "ऑपरेशन चलाएं",
+        text: "ऑर्डर, उत्पादन और डिस्पैच प्रबंधित करें।",
+      },
+      {
+        n: "03",
+        icon: "🎯",
+        title: "इनसाइट पर काम करें",
+        text: "स्मार्ट निर्णय के लिए अलर्ट और एनालिटिक्स उपयोग करें।",
+      },
     ],
     about_num: "StockPro के बारे में",
     about_h: "बनाया गया अनुमान हटाने के लिए।",
     about_h2: "",
-    about_p: "छोटी फैक्ट्रियां अक्सर कमी तब पता करती हैं जब ग्राहक ऑर्डर पहले से देर हो चुके होते हैं। StockPro आपके हर ऑपरेशन को जोड़ता है।",
-    about_points: ["सप्लायर से ग्राहक तक एक जुड़ा हुआ प्रवाह", "समझाने योग्य अलर्ट — कोई ब्लैक बॉक्स नहीं", "PDF, Excel और GST रिपोर्ट बिल्ट-इन", "मल्टी-यूजर रोल — Admin, Manager, Staff", "डिवाइस में रियल-टाइम सिंक"],
+    about_p:
+      "छोटी फैक्ट्रियां अक्सर कमी तब पता करती हैं जब ग्राहक ऑर्डर पहले से देर हो चुके होते हैं। StockPro आपके हर ऑपरेशन को जोड़ता है।",
+    about_points: [
+      "सप्लायर से ग्राहक तक एक जुड़ा हुआ प्रवाह",
+      "समझाने योग्य अलर्ट — कोई ब्लैक बॉक्स नहीं",
+      "PDF, Excel और GST रिपोर्ट बिल्ट-इन",
+      "मल्टी-यूजर रोल — Admin, Manager, Staff",
+      "डिवाइस में रियल-टाइम सिंक",
+    ],
     contact_num: "संपर्क",
     contact_h: "मिलकर बनाएं कुछ",
     contact_h2: "शानदार।",
     contact_p: "कोई सवाल है या सहयोग करना चाहते हैं? हम सुनना चाहेंगे।",
-    contactInfo: [["✉", "ईमेल", "polmonika7@gmail.com"], ["⌖", "स्थान", "पुणे, महाराष्ट्र, भारत"], ["◷", "समय", "सोम–शनि, सुबह 9 से शाम 6 बजे"]],
+    contactInfo: [
+      ["✉", "ईमेल", "polmonika7@gmail.com"],
+      ["⌖", "स्थान", "पुणे, महाराष्ट्र, भारत"],
+      ["◷", "समय", "सोम–शनि, सुबह 9 से शाम 6 बजे"],
+    ],
     name_ph: "आपका नाम",
     email_ph: "आपका ईमेल",
     msg_ph: "आपका संदेश",
@@ -177,21 +312,35 @@ const T = {
     footer_about: "के बारे में",
     footer_contact: "संपर्क",
     footer_copy: `© ${new Date().getFullYear()} StockPro · औद्योगिक संचालन प्लेटफॉर्म · पुणे में ❤️ के साथ बनाया`,
-    navLinks: [["features", "फीचर्स"], ["how-it-works", "कैसे काम करता है"], ["about", "के बारे में"], ["contact", "संपर्क"]],
+    navLinks: [
+      ["features", "फीचर्स"],
+      ["how-it-works", "कैसे काम करता है"],
+      ["about", "के बारे में"],
+      ["contact", "संपर्क"],
+    ],
   },
 };
 
 const CUBE = ({ color = "#00c8ff", size = 48, delay = "0s" }) => (
-  <div className="sp-cube-float" style={{ width: size, height: size, animationDelay: delay }}>
+  <div
+    className="sp-cube-float"
+    style={{ width: size, height: size, animationDelay: delay }}
+  >
     <div className="sp-cube" style={{ "--cube-color": color }}>
-      <i className="front" /><i className="back" /><i className="right" />
-      <i className="left" /><i className="top" /><i className="bottom" />
+      <i className="front" />
+      <i className="back" />
+      <i className="right" />
+      <i className="left" />
+      <i className="top" />
+      <i className="bottom" />
     </div>
   </div>
 );
 
 const Landing = () => {
-  const [lang, setLang] = useState(() => localStorage.getItem("sp_lang") || "en");
+  const [lang, setLang] = useState(
+    () => localStorage.getItem("sp_lang") || "en",
+  );
   const t = T[lang];
   const toggleLang = () => {
     const next = lang === "en" ? "hi" : "en";
@@ -222,9 +371,18 @@ const Landing = () => {
     const word = t.words[wordIndex];
     const delay = deleting ? 45 : typed === word ? 1600 : 95;
     const timer = setTimeout(() => {
-      if (!deleting && typed === word) { setDeleting(true); }
-      else if (deleting && typed === "") { setDeleting(false); setWordIndex((i) => (i + 1) % t.words.length); }
-      else { setTyped(deleting ? word.slice(0, typed.length - 1) : word.slice(0, typed.length + 1)); }
+      if (!deleting && typed === word) {
+        setDeleting(true);
+      } else if (deleting && typed === "") {
+        setDeleting(false);
+        setWordIndex((i) => (i + 1) % t.words.length);
+      } else {
+        setTyped(
+          deleting
+            ? word.slice(0, typed.length - 1)
+            : word.slice(0, typed.length + 1),
+        );
+      }
     }, delay);
     return () => clearTimeout(timer);
   }, [typed, deleting, wordIndex, t.words]);
@@ -241,30 +399,55 @@ const Landing = () => {
   }, []);
 
   useEffect(() => {
-    const handleMouse = (e) => setMouse({ x: (e.clientX / window.innerWidth - 0.5) * 2, y: (e.clientY / window.innerHeight - 0.5) * 2 });
+    const handleMouse = (e) =>
+      setMouse({
+        x: (e.clientX / window.innerWidth - 0.5) * 2,
+        y: (e.clientY / window.innerHeight - 0.5) * 2,
+      });
     window.addEventListener("mousemove", handleMouse);
     return () => window.removeEventListener("mousemove", handleMouse);
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("sp-visible"); }); }, { threshold: 0.12 });
-    document.querySelectorAll(".sp-reveal").forEach((el) => observer.observe(el));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("sp-visible");
+        });
+      },
+      { threshold: 0.12 },
+    );
+    document
+      .querySelectorAll(".sp-reveal")
+      .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const go = (id) => (e) => { e.preventDefault(); setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
+  const go = (id) => (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const submitContact = (e) => {
     e.preventDefault();
     try {
       const old = JSON.parse(localStorage.getItem("sp_contacts") || "[]");
-      localStorage.setItem("sp_contacts", JSON.stringify([...old, { ...contact, date: new Date().toISOString() }]));
+      localStorage.setItem(
+        "sp_contacts",
+        JSON.stringify([
+          ...old,
+          { ...contact, date: new Date().toISOString() },
+        ]),
+      );
       setSent(true);
       setContact({ name: "", email: "", message: "" });
     } catch {}
   };
 
-  const tilt = { transform: `perspective(1200px) rotateY(${mouse.x * 5}deg) rotateX(${-mouse.y * 4}deg)` };
+  const tilt = {
+    transform: `perspective(1200px) rotateY(${mouse.x * 5}deg) rotateX(${-mouse.y * 4}deg)`,
+  };
 
   return (
     <div className="stockpro">
@@ -273,20 +456,56 @@ const Landing = () => {
 
       {/* NAVIGATION */}
       <nav className={`sp-nav ${scrolled ? "sp-nav-solid" : ""}`}>
-        <Link to="/" className="sp-logo"><Logo size={32} /></Link>
+        <Link to="/" className="sp-logo">
+          <Logo size={32} />
+        </Link>
         <div className={`sp-nav-links ${menuOpen ? "sp-menu-open" : ""}`}>
           {t.navLinks.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={go(id)}>{label}</a>
+            <a key={id} href={`#${id}`} onClick={go(id)}>
+              {label}
+            </a>
           ))}
         </div>
         <div className="sp-nav-actions">
-          <button onClick={toggleLang} style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)", borderRadius: 20, padding: "0.35rem 0.9rem", color: "#fff", fontSize: "0.8rem", fontWeight: 600, cursor: "pointer" }}>
+          <button
+            onClick={toggleLang}
+            style={{
+              background: "rgba(255,255,255,0.08)",
+              border: "1px solid rgba(255,255,255,0.2)",
+              borderRadius: 20,
+              padding: "0.35rem 0.9rem",
+              color: "#fff",
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
             {lang === "en" ? "🇮🇳 हिंदी" : "🇬🇧 English"}
           </button>
-          <Link to="/login" className="sp-login">{t.login}</Link>
-          <Link to="/register" className="sp-button sp-small-btn">{t.getStarted}</Link>
+          <Link to="/login" className="sp-login">
+            {t.login}
+          </Link>
+          <Link
+            to="/track"
+            style={{
+              color: "#a78bfa",
+              fontSize: "13px",
+              fontWeight: 600,
+              border: "1px solid rgba(167,139,250,0.3)",
+              padding: "0.4rem 1rem",
+              borderRadius: 20,
+              background: "rgba(167,139,250,0.08)",
+            }}
+          >
+            📦 Track Order
+          </Link>
+          <Link to="/register" className="sp-button sp-small-btn">
+            {t.getStarted}
+          </Link>
         </div>
-        <button className="sp-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
+        <button className="sp-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? "✕" : "☰"}
+        </button>
       </nav>
 
       {/* HERO */}
@@ -296,29 +515,54 @@ const Landing = () => {
         <div className="sp-glow sp-glow-two" />
         <div className="sp-stars">
           {Array.from({ length: 35 }).map((_, i) => (
-            <span key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 61) % 100}%`, animationDelay: `${(i % 7) * 0.4}s` }} />
+            <span
+              key={i}
+              style={{
+                left: `${(i * 37) % 100}%`,
+                top: `${(i * 61) % 100}%`,
+                animationDelay: `${(i % 7) * 0.4}s`,
+              }}
+            />
           ))}
         </div>
         <div className="sp-hero-inner">
           <div className="sp-hero-copy">
             <div className="sp-eyebrow sp-reveal">
-              <span className="sp-live-dot" />{t.tagline}
+              <span className="sp-live-dot" />
+              {t.tagline}
             </div>
             <h1 className="sp-hero-title sp-reveal">
-              Stock<span>Pro</span><br />{t.headline1}<br />
-              <span className="sp-gradient-text">{typed}<b className="sp-cursor">|</b></span>
+              Stock<span>Pro</span>
+              <br />
+              {t.headline1}
+              <br />
+              <span className="sp-gradient-text">
+                {typed}
+                <b className="sp-cursor">|</b>
+              </span>
             </h1>
             <p className="sp-hero-desc sp-reveal">{t.subtext}</p>
             <div className="sp-hero-buttons sp-reveal">
-              <Link to="/register" className="sp-button sp-big-btn">{t.explore} <span>→</span></Link>
+              <Link to="/register" className="sp-button sp-big-btn">
+                {t.explore} <span>→</span>
+              </Link>
               <a href="#features" onClick={go("features")} className="sp-watch">
                 <span>▶</span> {t.exploreFeatures}
               </a>
             </div>
             <div className="sp-hero-stats sp-reveal">
-              <div><strong>13+</strong><small>{t.modules}</small></div>
-              <div><strong>100%</strong><small>{t.traceability}</small></div>
-              <div><strong>{t.live}</strong><small>{t.liveStock}</small></div>
+              <div>
+                <strong>13+</strong>
+                <small>{t.modules}</small>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <small>{t.traceability}</small>
+              </div>
+              <div>
+                <strong>{t.live}</strong>
+                <small>{t.liveStock}</small>
+              </div>
             </div>
           </div>
 
@@ -327,41 +571,110 @@ const Landing = () => {
             <div className="sp-orbit orbit-two" />
             <div className="sp-dashboard" style={tilt}>
               <div className="sp-dash-top">
-                <div className="sp-dash-brand"><span className="sp-live-dot" /> LIVE OVERVIEW</div>
+                <div className="sp-dash-brand">
+                  <span className="sp-live-dot" /> LIVE OVERVIEW
+                </div>
                 <span className="sp-dash-date">Real-time Analytics ↗</span>
               </div>
               <div className="sp-dash-kpis">
-                <div><small>Total Stock</small><strong>24,850</strong><em>↑ 12.5%</em></div>
-                <div><small>Orders Today</small><strong>3,240</strong><em>↑ 18%</em></div>
-                <div><small>Production</small><strong>92%</strong><em>↑ 5%</em></div>
+                <div>
+                  <small>Total Stock</small>
+                  <strong>24,850</strong>
+                  <em>↑ 12.5%</em>
+                </div>
+                <div>
+                  <small>Orders Today</small>
+                  <strong>3,240</strong>
+                  <em>↑ 18%</em>
+                </div>
+                <div>
+                  <small>Production</small>
+                  <strong>92%</strong>
+                  <em>↑ 5%</em>
+                </div>
               </div>
               <div className="sp-chart-area">
-                <div className="sp-chart-heading"><strong>Business Performance</strong><span>Last 7 days</span></div>
+                <div className="sp-chart-heading">
+                  <strong>Business Performance</strong>
+                  <span>Last 7 days</span>
+                </div>
                 <svg viewBox="0 0 500 170" className="sp-chart-svg">
                   <defs>
-                    <linearGradient id="spLine" x1="0" x2="1"><stop offset="0%" stopColor="#8b5cf6" /><stop offset="100%" stopColor="#00d9ff" /></linearGradient>
-                    <linearGradient id="spArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#00c8ff" stopOpacity=".3" /><stop offset="100%" stopColor="#00c8ff" stopOpacity="0" /></linearGradient>
+                    <linearGradient id="spLine" x1="0" x2="1">
+                      <stop offset="0%" stopColor="#8b5cf6" />
+                      <stop offset="100%" stopColor="#00d9ff" />
+                    </linearGradient>
+                    <linearGradient id="spArea" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#00c8ff" stopOpacity=".3" />
+                      <stop offset="100%" stopColor="#00c8ff" stopOpacity="0" />
+                    </linearGradient>
                   </defs>
-                  {[35, 75, 115, 155].map(y => <line key={y} x1="0" x2="500" y1={y} y2={y} stroke="#294064" strokeDasharray="4 6" />)}
-                  <path d="M0 130 L65 95 L130 112 L195 65 L260 82 L325 45 L390 60 L455 15 L500 25 L500 170 L0 170Z" fill="url(#spArea)" />
-                  <path className="sp-chart-line" d="M0 130 L65 95 L130 112 L195 65 L260 82 L325 45 L390 60 L455 15 L500 25" fill="none" stroke="url(#spLine)" strokeWidth="4" strokeLinecap="round" />
+                  {[35, 75, 115, 155].map((y) => (
+                    <line
+                      key={y}
+                      x1="0"
+                      x2="500"
+                      y1={y}
+                      y2={y}
+                      stroke="#294064"
+                      strokeDasharray="4 6"
+                    />
+                  ))}
+                  <path
+                    d="M0 130 L65 95 L130 112 L195 65 L260 82 L325 45 L390 60 L455 15 L500 25 L500 170 L0 170Z"
+                    fill="url(#spArea)"
+                  />
+                  <path
+                    className="sp-chart-line"
+                    d="M0 130 L65 95 L130 112 L195 65 L260 82 L325 45 L390 60 L455 15 L500 25"
+                    fill="none"
+                    stroke="url(#spLine)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
               <div className="sp-dash-bottom">
                 <div className="sp-mini-bars">
-                  {[45, 75, 55, 90, 65, 100, 80, 115].map((h, i) => <span key={i} style={{ height: h, animationDelay: `${i * .12}s` }} />)}
+                  {[45, 75, 55, 90, 65, 100, 80, 115].map((h, i) => (
+                    <span
+                      key={i}
+                      style={{ height: h, animationDelay: `${i * 0.12}s` }}
+                    />
+                  ))}
                 </div>
-                <div className="sp-production-ring"><div><strong>92%</strong><small>Production</small></div></div>
+                <div className="sp-production-ring">
+                  <div>
+                    <strong>92%</strong>
+                    <small>Production</small>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="sp-floating-alert alert-left"><span>⚠️</span><div><strong>Low Stock Alert</strong><small>12 units remaining</small></div></div>
-            <div className="sp-floating-alert alert-right"><span>✓</span><div><strong>Order Dispatched</strong><small>Delivery successful</small></div></div>
+            <div className="sp-floating-alert alert-left">
+              <span>⚠️</span>
+              <div>
+                <strong>Low Stock Alert</strong>
+                <small>12 units remaining</small>
+              </div>
+            </div>
+            <div className="sp-floating-alert alert-right">
+              <span>✓</span>
+              <div>
+                <strong>Order Dispatched</strong>
+                <small>Delivery successful</small>
+              </div>
+            </div>
             <div className="sp-cube-cluster">
-              <CUBE color="#00c8ff" size={43} /><CUBE color="#8b5cf6" size={43} delay=".5s" /><CUBE color="#00c8ff" size={43} delay="1s" />
+              <CUBE color="#00c8ff" size={43} />
+              <CUBE color="#8b5cf6" size={43} delay=".5s" />
+              <CUBE color="#00c8ff" size={43} delay="1s" />
             </div>
           </div>
         </div>
-        <a href="#inventory" onClick={go("inventory")} className="sp-scroll"><span>↓</span> {t.scrollExplore}</a>
+        <a href="#inventory" onClick={go("inventory")} className="sp-scroll">
+          <span>↓</span> {t.scrollExplore}
+        </a>
       </section>
 
       {/* INVENTORY */}
@@ -369,20 +682,50 @@ const Landing = () => {
         <div className="sp-section-inner sp-inventory-layout">
           <div className="sp-scene-copy sp-reveal">
             <span className="sp-section-number">{t.inv01}</span>
-            <h2>Inventory<br /><span className="sp-gradient-text">{t.inv_h}</span></h2>
+            <h2>
+              Inventory
+              <br />
+              <span className="sp-gradient-text">{t.inv_h}</span>
+            </h2>
             <p>{t.inv_p}</p>
             <small>{t.inv_sm}</small>
-            <Link to="/register" className="sp-outline-btn">{t.inv_btn}</Link>
+            <Link to="/register" className="sp-outline-btn">
+              {t.inv_btn}
+            </Link>
           </div>
           <div className="sp-inventory-world sp-reveal">
             <div className="sp-platform" />
             <div className="sp-cube-grid">
-              {[["#00c8ff", 0], ["#8b5cf6", 1], ["#00c8ff", 2], ["#8b5cf6", 3], ["#00c8ff", 4], ["#00e5a0", 5], ["#8b5cf6", 6], ["#00c8ff", 7], ["#00c8ff", 8]].map(([color, i]) => (
-                <CUBE key={i} color={color} size={55} delay={`${i * .15}s`} />
+              {[
+                ["#00c8ff", 0],
+                ["#8b5cf6", 1],
+                ["#00c8ff", 2],
+                ["#8b5cf6", 3],
+                ["#00c8ff", 4],
+                ["#00e5a0", 5],
+                ["#8b5cf6", 6],
+                ["#00c8ff", 7],
+                ["#00c8ff", 8],
+              ].map(([color, i]) => (
+                <CUBE key={i} color={color} size={55} delay={`${i * 0.15}s`} />
               ))}
             </div>
-            <div className="sp-stock-tooltip"><span>💻</span><div><strong>Laptop Pro 16"</strong><small>Stock: 120 units</small><em>● Healthy</em></div></div>
-            <div className="sp-low-stock"><span>⚠</span><div><strong>Smartphone X1</strong><small>Stock: 5 units</small><em>Low Stock</em></div></div>
+            <div className="sp-stock-tooltip">
+              <span>💻</span>
+              <div>
+                <strong>Laptop Pro 16"</strong>
+                <small>Stock: 120 units</small>
+                <em>● Healthy</em>
+              </div>
+            </div>
+            <div className="sp-low-stock">
+              <span>⚠</span>
+              <div>
+                <strong>Smartphone X1</strong>
+                <small>Stock: 5 units</small>
+                <em>Low Stock</em>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -391,25 +734,46 @@ const Landing = () => {
       <section className="sp-scene sp-production">
         <div className="sp-section-inner sp-production-layout">
           <div className="sp-production-visual sp-reveal">
-            <div className="sp-production-ring"><div><strong>92%</strong><small>Production</small></div></div>
+            <div className="sp-production-ring">
+              <div>
+                <strong>92%</strong>
+                <small>Production</small>
+              </div>
+            </div>
             <div className="sp-factory">
               <div className="sp-factory-building">
-                <div className="sp-factory-window" /><div className="sp-factory-door" />
-                <div className="sp-smoke smoke-one" /><div className="sp-smoke smoke-two" />
+                <div className="sp-factory-window" />
+                <div className="sp-factory-door" />
+                <div className="sp-smoke smoke-one" />
+                <div className="sp-smoke smoke-two" />
               </div>
               <div className="sp-conveyor">
-                <div className="sp-belt">{Array.from({ length: 7 }).map((_, i) => <span key={i} />)}</div>
-                <div className="sp-moving-products"><CUBE color="#ff9d42" size={28} /><CUBE color="#00c8ff" size={28} delay=".7s" /><CUBE color="#8b5cf6" size={28} delay="1.4s" /></div>
+                <div className="sp-belt">
+                  {Array.from({ length: 7 }).map((_, i) => (
+                    <span key={i} />
+                  ))}
+                </div>
+                <div className="sp-moving-products">
+                  <CUBE color="#ff9d42" size={28} />
+                  <CUBE color="#00c8ff" size={28} delay=".7s" />
+                  <CUBE color="#8b5cf6" size={28} delay="1.4s" />
+                </div>
               </div>
               <div className="sp-robot-arm">⚙</div>
             </div>
           </div>
           <div className="sp-scene-copy sp-reveal">
             <span className="sp-section-number">{t.prod01}</span>
-            <h2>Production<br /><span className="sp-gradient-text">{t.prod_h}</span></h2>
+            <h2>
+              Production
+              <br />
+              <span className="sp-gradient-text">{t.prod_h}</span>
+            </h2>
             <p>{t.prod_p}</p>
             <small>{t.prod_sm}</small>
-            <Link to="/register" className="sp-outline-btn">{t.prod_btn}</Link>
+            <Link to="/register" className="sp-outline-btn">
+              {t.prod_btn}
+            </Link>
           </div>
         </div>
       </section>
@@ -419,15 +783,26 @@ const Landing = () => {
         <div className="sp-section-inner">
           <div className="sp-section-heading sp-reveal">
             <span className="sp-section-number">{t.supply01}</span>
-            <h2>{t.supply_h} <span className="sp-gradient-text">{t.supply_h2}</span></h2>
+            <h2>
+              {t.supply_h}{" "}
+              <span className="sp-gradient-text">{t.supply_h2}</span>
+            </h2>
             <p>{t.supply_p}</p>
           </div>
           <div className="sp-supply-flow sp-reveal">
-            <div className="sp-flow-line"><i /></div>
+            <div className="sp-flow-line">
+              <i />
+            </div>
             {t.supplyNodes.map(([icon, title, sub], i) => (
-              <div className="sp-flow-node" key={title} style={{ animationDelay: `${i * .4}s` }}>
+              <div
+                className="sp-flow-node"
+                key={title}
+                style={{ animationDelay: `${i * 0.4}s` }}
+              >
                 <div className="sp-flow-icon">{icon}</div>
-                <strong>{title}</strong><small>{sub}</small><span className="sp-flow-check">✓</span>
+                <strong>{title}</strong>
+                <small>{sub}</small>
+                <span className="sp-flow-check">✓</span>
               </div>
             ))}
           </div>
@@ -439,21 +814,46 @@ const Landing = () => {
         <div className="sp-section-inner sp-ai-layout">
           <div className="sp-scene-copy sp-reveal">
             <span className="sp-section-number">{t.ai01}</span>
-            <h2>{t.ai_h}<br /><span className="sp-gradient-text">{t.ai_h2}</span></h2>
+            <h2>
+              {t.ai_h}
+              <br />
+              <span className="sp-gradient-text">{t.ai_h2}</span>
+            </h2>
             <p>{t.ai_p}</p>
             <small>{t.ai_sm}</small>
-            <button className="sp-outline-btn" onClick={() => setAiActive(!aiActive)}>
+            <button
+              className="sp-outline-btn"
+              onClick={() => setAiActive(!aiActive)}
+            >
               {aiActive ? t.ai_deactivate : t.ai_activate}
             </button>
           </div>
           <div className="sp-ai-world sp-reveal">
             <div className={`sp-ai-orb ${aiActive ? "sp-ai-active" : ""}`}>
-              <div className="sp-ai-ring ring-a" /><div className="sp-ai-ring ring-b" /><div className="sp-ai-ring ring-c" />
-              <div className="sp-ai-core"><span>✧</span><strong>StockPro</strong><small>AI CORE</small></div>
+              <div className="sp-ai-ring ring-a" />
+              <div className="sp-ai-ring ring-b" />
+              <div className="sp-ai-ring ring-c" />
+              <div className="sp-ai-core">
+                <span>✧</span>
+                <strong>StockPro</strong>
+                <small>AI CORE</small>
+              </div>
             </div>
-            <div className="sp-ai-card ai-card-one"><span>◈</span><strong>Stock Forecast</strong><small>+18% expected demand</small></div>
-            <div className="sp-ai-card ai-card-two"><span>⚡</span><strong>Low Stock Alert</strong><small>2 items need reorder</small></div>
-            <div className="sp-ai-card ai-card-three"><span>✦</span><strong>Smart Insights</strong><small>Optimize your operations</small></div>
+            <div className="sp-ai-card ai-card-one">
+              <span>◈</span>
+              <strong>Stock Forecast</strong>
+              <small>+18% expected demand</small>
+            </div>
+            <div className="sp-ai-card ai-card-two">
+              <span>⚡</span>
+              <strong>Low Stock Alert</strong>
+              <small>2 items need reorder</small>
+            </div>
+            <div className="sp-ai-card ai-card-three">
+              <span>✦</span>
+              <strong>Smart Insights</strong>
+              <small>Optimize your operations</small>
+            </div>
           </div>
         </div>
       </section>
@@ -462,16 +862,26 @@ const Landing = () => {
       <section id="features" className="sp-content-section">
         <div className="sp-section-heading sp-reveal">
           <span className="sp-section-number">{t.feat01}</span>
-          <h2>{t.feat_h} <span className="sp-gradient-text">{t.feat_h2}</span></h2>
+          <h2>
+            {t.feat_h} <span className="sp-gradient-text">{t.feat_h2}</span>
+          </h2>
           <p>{t.feat_p}</p>
         </div>
         <div className="sp-features-grid">
           {t.features.map((f, i) => (
-            <div key={f.title} className={`sp-feature-card sp-reveal ${activeFeature === i ? "sp-feature-active" : ""}`}
-              style={{ "--feature-color": f.color, transitionDelay: `${i * .08}s` }}
-              onMouseEnter={() => setActiveFeature(i)} onMouseLeave={() => setActiveFeature(null)}>
+            <div
+              key={f.title}
+              className={`sp-feature-card sp-reveal ${activeFeature === i ? "sp-feature-active" : ""}`}
+              style={{
+                "--feature-color": f.color,
+                transitionDelay: `${i * 0.08}s`,
+              }}
+              onMouseEnter={() => setActiveFeature(i)}
+              onMouseLeave={() => setActiveFeature(null)}
+            >
               <div className="sp-feature-icon">{f.icon}</div>
-              <h3>{f.title}</h3><p>{f.text}</p>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
               <span className="sp-feature-arrow">↗</span>
             </div>
           ))}
@@ -482,13 +892,17 @@ const Landing = () => {
       <section id="how-it-works" className="sp-content-section sp-dark-section">
         <div className="sp-section-heading sp-reveal">
           <span className="sp-section-number">{t.how_num}</span>
-          <h2>{t.how_h} <span className="sp-gradient-text">{t.how_h2}</span></h2>
+          <h2>
+            {t.how_h} <span className="sp-gradient-text">{t.how_h2}</span>
+          </h2>
         </div>
         <div className="sp-steps-grid">
           {t.steps.map((s, i) => (
             <div className="sp-step-card sp-reveal" key={s.n}>
               <div className="sp-step-icon">{s.icon}</div>
-              <span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p>
+              <span>{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
               {i !== 2 && <div className="sp-step-arrow">→</div>}
             </div>
           ))}
@@ -500,9 +914,15 @@ const Landing = () => {
         <div className="sp-about-layout">
           <div className="sp-reveal">
             <span className="sp-section-number">{t.about_num}</span>
-            <h2>{t.about_h} <span className="sp-gradient-text">{t.about_h2}</span></h2>
+            <h2>
+              {t.about_h} <span className="sp-gradient-text">{t.about_h2}</span>
+            </h2>
             <p className="sp-about-desc">{t.about_p}</p>
-            {t.about_points.map(p => <div className="sp-about-point" key={p}>✓ <span>{p}</span></div>)}
+            {t.about_points.map((p) => (
+              <div className="sp-about-point" key={p}>
+                ✓ <span>{p}</span>
+              </div>
+            ))}
           </div>
           <div className="sp-about-visual sp-reveal">
             <div className="sp-about-glass">
@@ -510,7 +930,16 @@ const Landing = () => {
               <h3>One platform.</h3>
               <h3 className="sp-gradient-text">Infinite control.</h3>
               <div className="sp-tech-tags">
-                {["React", "Node.js", "MongoDB", "JWT Auth", "Railway", "Vercel"].map(tech => <span key={tech}>{tech}</span>)}
+                {[
+                  "React",
+                  "Node.js",
+                  "MongoDB",
+                  "JWT Auth",
+                  "Railway",
+                  "Vercel",
+                ].map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
               </div>
             </div>
           </div>
@@ -521,29 +950,68 @@ const Landing = () => {
       <section id="contact" className="sp-content-section sp-dark-section">
         <div className="sp-section-heading sp-reveal">
           <span className="sp-section-number">{t.contact_num}</span>
-          <h2>{t.contact_h} <span className="sp-gradient-text">{t.contact_h2}</span></h2>
+          <h2>
+            {t.contact_h}{" "}
+            <span className="sp-gradient-text">{t.contact_h2}</span>
+          </h2>
           <p>{t.contact_p}</p>
         </div>
         <div className="sp-contact-layout">
           <div className="sp-contact-info sp-reveal">
             {t.contactInfo.map(([icon, title, value]) => (
               <div className="sp-contact-item" key={title}>
-                <span>{icon}</span><div><strong>{title}</strong><small>{value}</small></div>
+                <span>{icon}</span>
+                <div>
+                  <strong>{title}</strong>
+                  <small>{value}</small>
+                </div>
               </div>
             ))}
           </div>
           <form className="sp-contact-form sp-reveal" onSubmit={submitContact}>
             {sent ? (
               <div className="sp-success">
-                <span>✓</span><h3>{t.sent_h}</h3><p>{t.sent_p}</p>
-                <button type="button" className="sp-outline-btn" onClick={() => setSent(false)}>{t.send_another}</button>
+                <span>✓</span>
+                <h3>{t.sent_h}</h3>
+                <p>{t.sent_p}</p>
+                <button
+                  type="button"
+                  className="sp-outline-btn"
+                  onClick={() => setSent(false)}
+                >
+                  {t.send_another}
+                </button>
               </div>
             ) : (
               <>
-                <input placeholder={t.name_ph} required value={contact.name} onChange={e => setContact({ ...contact, name: e.target.value })} />
-                <input type="email" placeholder={t.email_ph} required value={contact.email} onChange={e => setContact({ ...contact, email: e.target.value })} />
-                <textarea placeholder={t.msg_ph} required value={contact.message} onChange={e => setContact({ ...contact, message: e.target.value })} />
-                <button className="sp-button sp-big-btn" type="submit">{t.send}</button>
+                <input
+                  placeholder={t.name_ph}
+                  required
+                  value={contact.name}
+                  onChange={(e) =>
+                    setContact({ ...contact, name: e.target.value })
+                  }
+                />
+                <input
+                  type="email"
+                  placeholder={t.email_ph}
+                  required
+                  value={contact.email}
+                  onChange={(e) =>
+                    setContact({ ...contact, email: e.target.value })
+                  }
+                />
+                <textarea
+                  placeholder={t.msg_ph}
+                  required
+                  value={contact.message}
+                  onChange={(e) =>
+                    setContact({ ...contact, message: e.target.value })
+                  }
+                />
+                <button className="sp-button sp-big-btn" type="submit">
+                  {t.send}
+                </button>
               </>
             )}
           </form>
@@ -554,11 +1022,17 @@ const Landing = () => {
       <section className="sp-final-cta sp-reveal">
         <div className="sp-cta-glow" />
         <span className="sp-section-number">{t.cta_num}</span>
-        <h2>{t.cta_h} <span className="sp-gradient-text">{t.cta_h2}</span></h2>
+        <h2>
+          {t.cta_h} <span className="sp-gradient-text">{t.cta_h2}</span>
+        </h2>
         <p>{t.cta_p}</p>
         <div>
-          <Link to="/register" className="sp-button sp-big-btn">{t.getStartedFree}</Link>
-          <Link to="/login" className="sp-outline-btn">{t.login}</Link>
+          <Link to="/register" className="sp-button sp-big-btn">
+            {t.getStartedFree}
+          </Link>
+          <Link to="/login" className="sp-outline-btn">
+            {t.login}
+          </Link>
         </div>
       </section>
 
@@ -571,15 +1045,23 @@ const Landing = () => {
           </div>
           <div>
             <strong>{t.footer_platform}</strong>
-            <a href="#features" onClick={go("features")}>{t.footer_features}</a>
-            <a href="#how-it-works" onClick={go("how-it-works")}>{t.footer_how}</a>
-            <a href="#about" onClick={go("about")}>{t.footer_about}</a>
+            <a href="#features" onClick={go("features")}>
+              {t.footer_features}
+            </a>
+            <a href="#how-it-works" onClick={go("how-it-works")}>
+              {t.footer_how}
+            </a>
+            <a href="#about" onClick={go("about")}>
+              {t.footer_about}
+            </a>
           </div>
           <div>
             <strong>{t.footer_account}</strong>
             <Link to="/login">{t.login}</Link>
             <Link to="/register">{t.getStarted}</Link>
-            <a href="#contact" onClick={go("contact")}>{t.footer_contact}</a>
+            <a href="#contact" onClick={go("contact")}>
+              {t.footer_contact}
+            </a>
           </div>
         </div>
         <div className="sp-footer-bottom">{t.footer_copy}</div>
