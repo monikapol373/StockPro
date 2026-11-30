@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Html } from "@react-three/drei";
 
@@ -50,7 +50,11 @@ const Zone = ({ zone, pos, onZone }) => {
         <Rack key={r} x={rx} z={rz} tone={tone} filled={filled} start={r * 9} />
       ))}
       <Html position={[0, 3.1, 0]} center zIndexRange={[10, 0]}>
-        <div className="sx-tag sx-tag-3d" style={{ "--t": tone }} onClick={() => onZone(zone)}>
+        <div
+          className="sx-tag sx-tag-3d"
+          style={{ "--t": tone }}
+          onClick={() => onZone(zone)}
+        >
           <b>{zone.name}</b>
           <span><i />{zone.label} {zone.pct}%</span>
         </div>
@@ -144,25 +148,27 @@ const Shell = () => (
 export default function Warehouse3D({ zones = [], onZone = () => {} }) {
   return (
     <div className="sx-3d">
-      <Canvas camera={{ position: [10, 9, 12], fov: 34 }} dpr={[1, 2]}>
-        <fog attach="fog" args={["#0a0a2c", 22, 48]} />
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[6, 10, 5]} intensity={1.4} />
-        <Shell />
-        <Truck />
-        <Forklift />
-        {zones.slice(0, 4).map((z, i) => (
-          <Zone key={z.name} zone={z} pos={SPOTS[i]} onZone={onZone} />
-        ))}
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          minPolarAngle={0.6}
-          maxPolarAngle={1.35}
-          autoRotate
-          autoRotateSpeed={0.5}
-        />
-      </Canvas>
+      <Suspense fallback={<div style={{ height: "100%", background: "#0a0a2c" }} />}>
+        <Canvas camera={{ position: [10, 9, 12], fov: 34 }} dpr={[1, 2]}>
+          <fog attach="fog" args={["#0a0a2c", 22, 48]} />
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[6, 10, 5]} intensity={1.4} />
+          <Shell />
+          <Truck />
+          <Forklift />
+          {zones.slice(0, 4).map((z, i) => (
+            <Zone key={z.name} zone={z} pos={SPOTS[i]} onZone={onZone} />
+          ))}
+          <OrbitControls
+            enablePan={false}
+            enableZoom={false}
+            minPolarAngle={0.6}
+            maxPolarAngle={1.35}
+            autoRotate
+            autoRotateSpeed={0.5}
+          />
+        </Canvas>
+      </Suspense>
     </div>
   );
 }
