@@ -16,6 +16,7 @@ const CustomerOrders = () => {
 
   const toast = useToast();
   const navigate = useNavigate();
+  const { addLog } = useAuditLog();
 
   const [showModal, setShowModal] = useState(false);
   const [customerName, setCustomerName] = useState("");
@@ -27,13 +28,10 @@ const CustomerOrders = () => {
   const [filter, setFilter] = useState("all");
   const [invoiceOrder, setInvoiceOrder] = useState(null);
   const [paymentOrder, setPaymentOrder] = useState(null);
-  const { addLog } = useAuditLog();
 
   const finishedGoods = products.filter(
     (product) =>
-      String(product.category || "")
-        .trim()
-        .toLowerCase() === "finished goods",
+      String(product.category || "").trim().toLowerCase() === "finished goods"
   );
 
   const closeModal = () => {
@@ -48,48 +46,35 @@ const CustomerOrders = () => {
     event.preventDefault();
     const name = customerName.trim();
     const qty = Number(quantity);
-    if (!name) {
-      setFormError("Customer name is required.");
-      return;
-    }
-    if (!productId) {
-      setFormError("Select a product.");
-      return;
-    }
+    if (!name) { setFormError("Customer name is required."); return; }
+    if (!productId) { setFormError("Select a product."); return; }
     if (!Number.isInteger(qty) || qty < 1) {
       setFormError("Quantity must be a whole number of at least 1.");
       return;
     }
-    const result = createCustomerOrder({
-      customerName: name,
-      productId,
-      quantity: qty,
-    });
-    if (!result.ok) {
-      setFormError(result.error);
-      return;
-    }
+    const result = createCustomerOrder({ customerName: name, productId, quantity: qty });
+    if (!result.ok) { setFormError(result.error); return; }
     toast.success("Customer order created");
     addLog({
       action: "CREATE",
       module: "Customer Orders",
-      details: `Created orders for ${name} — ${qty} units`,
+      details: `Created order for ${name} — ${qty} units`,
     });
     closeModal();
   };
 
   const runDispatch = () => {
-  if (!pending || typeof dispatchOrder !== "function") {
-    toast.error("Dispatch action is unavailable.");
-    setPending(null);
-    return;
-  }
-  const order = pending;
-  addLog({
-    action: "UPDATE",
-    module: "Customer Orders",
-    details: `Dispatched order ${order.id} for ${order.customerName}`,
-  });
+    if (!pending || typeof dispatchOrder !== "function") {
+      toast.error("Dispatch action is unavailable.");
+      setPending(null);
+      return;
+    }
+    const order = pending;
+    addLog({
+      action: "UPDATE",
+      module: "Customer Orders",
+      details: `Dispatched order ${order.id} for ${order.customerName}`,
+    });
     const result = dispatchOrder(order.id);
     setRowError((previous) => ({
       ...previous,
@@ -114,22 +99,16 @@ const CustomerOrders = () => {
   };
 
   const pendingStock = pending
-    ? (products.find((product) => product.id === pending.productId)?.quantity ??
-      0)
+    ? (products.find((product) => product.id === pending.productId)?.quantity ?? 0)
     : 0;
 
   const rows = customerOrders.map((order) => {
     const product = products.find((item) => item.id === order.productId);
     const availableStock = Number(product?.quantity ?? 0);
     const required = Number(order.quantity) || 0;
-    const needsProduction =
-      order.status === "Pending" && availableStock < required;
+    const needsProduction = order.status === "Pending" && availableStock < required;
     return {
-      order,
-      product,
-      availableStock,
-      required,
-      needsProduction,
+      order, product, availableStock, required, needsProduction,
       ready: order.status === "Pending" && !needsProduction,
       done: order.status !== "Pending",
     };
@@ -148,7 +127,7 @@ const CustomerOrders = () => {
         k === "all" ||
         (k === "ready" && r.ready) ||
         (k === "production" && r.needsProduction) ||
-        (k === "done" && r.done),
+        (k === "done" && r.done)
     ).length;
 
   const visible = rows.filter(
@@ -156,23 +135,13 @@ const CustomerOrders = () => {
       filter === "all" ||
       (filter === "ready" && r.ready) ||
       (filter === "production" && r.needsProduction) ||
-      (filter === "done" && r.done),
+      (filter === "done" && r.done)
   );
 
   const stats = [
     { l: "Total Orders", v: rows.length, c: "#8b5cf6", s: "all time" },
-    {
-      l: "Ready to Dispatch",
-      v: countOf("ready"),
-      c: "#34d399",
-      s: "stock available",
-    },
-    {
-      l: "Needs Production",
-      v: countOf("production"),
-      c: "#fb923c",
-      s: "stock is short",
-    },
+    { l: "Ready to Dispatch", v: countOf("ready"), c: "#34d399", s: "stock available" },
+    { l: "Needs Production", v: countOf("production"), c: "#fb923c", s: "stock is short" },
     { l: "Dispatched", v: countOf("done"), c: "#3b82f6", s: "completed" },
   ];
 
@@ -183,11 +152,7 @@ const CustomerOrders = () => {
           <h1>Customer Orders</h1>
           <p>Manage customer orders and dispatch finished goods.</p>
         </div>
-        <button
-          type="button"
-          className="pg-primary"
-          onClick={() => setShowModal(true)}
-        >
+        <button type="button" className="pg-primary" onClick={() => setShowModal(true)}>
           + New Customer Order
         </button>
       </header>
@@ -236,6 +201,7 @@ const CustomerOrders = () => {
             .map((w) => w[0])
             .join("")
             .toUpperCase();
+
           return (
             <article
               className={`co-row ${r.needsProduction ? "short" : r.ready ? "ready" : "done"}`}
@@ -244,9 +210,7 @@ const CustomerOrders = () => {
               <span className="co-av">{initials}</span>
               <div className="co-who">
                 <b>{order.customerName}</b>
-                <small>
-                  {order.id} · {order.orderDate}
-                </small>
+                <small>{order.id} · {order.orderDate}</small>
               </div>
               <div className="co-prod">
                 <b>{order.productName}</b>
@@ -258,12 +222,8 @@ const CustomerOrders = () => {
                 ) : (
                   <>
                     <div className="co-cover-t">
-                      <span>
-                        In stock <b>{r.availableStock}</b>
-                      </span>
-                      <span>
-                        Required <b>{r.required}</b>
-                      </span>
+                      <span>In stock <b>{r.availableStock}</b></span>
+                      <span>Required <b>{r.required}</b></span>
                     </div>
                     <div className="co-bar">
                       <i
@@ -294,27 +254,22 @@ const CustomerOrders = () => {
                   </button>
                 )}
                 {r.done && (
-                  <button
-                    type="button"
-                    className="pg-ghost sm"
-                    onClick={() =>
-                      setInvoiceOrder({ order, product: r.product })
-                    }
-                  >
-                    🧾 Invoice
-                  </button>
-                )}
-
-                {r.done && (
-                  <button
-                    type="button"
-                    className="pg-primary sm"
-                    onClick={() =>
-                      setPaymentOrder({ order, product: r.product })
-                    }
-                  >
-                    💳 Payment
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="pg-ghost sm"
+                      onClick={() => setInvoiceOrder({ order, product: r.product })}
+                    >
+                      🧾 Invoice
+                    </button>
+                    <button
+                      type="button"
+                      className="pg-primary sm"
+                      onClick={() => setPaymentOrder({ order, product: r.product })}
+                    >
+                      💳 Payment
+                    </button>
+                  </>
                 )}
               </div>
               {rowError[order.id] && (
@@ -358,14 +313,7 @@ const CustomerOrders = () => {
                 <h2>New Customer Order</h2>
                 <p>Record an order to be fulfilled from stock.</p>
               </div>
-              <button
-                type="button"
-                className="close-btn"
-                onClick={closeModal}
-                aria-label="Close form"
-              >
-                ✕
-              </button>
+              <button type="button" className="close-btn" onClick={closeModal}>✕</button>
             </div>
             <form onSubmit={handleCreate}>
               <div className="form-grid">
@@ -397,8 +345,7 @@ const CustomerOrders = () => {
                   </select>
                   {finishedGoods.length === 0 && (
                     <small style={{ color: "#dc2626" }}>
-                      No Finished Goods found. Add a product with category
-                      "Finished Goods" in Inventory.
+                      No Finished Goods found. Add a product with category "Finished Goods" in Inventory.
                     </small>
                   )}
                 </div>
@@ -415,22 +362,10 @@ const CustomerOrders = () => {
                   />
                 </div>
               </div>
-              {formError && (
-                <p className="form-error" role="alert">
-                  {formError}
-                </p>
-              )}
+              {formError && <p className="form-error">{formError}</p>}
               <div className="modal-actions">
-                <button
-                  className="cancel-btn"
-                  type="button"
-                  onClick={closeModal}
-                >
-                  Cancel
-                </button>
-                <button type="submit" className="add-btn">
-                  Create Order
-                </button>
+                <button className="cancel-btn" type="button" onClick={closeModal}>Cancel</button>
+                <button type="submit" className="add-btn">Create Order</button>
               </div>
             </form>
           </div>
