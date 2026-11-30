@@ -1,4 +1,5 @@
 import React, { useContext, useMemo, useState } from "react";
+import * as XLSX from "xlsx";
 import InventoryContext from "../context/InventoryContext";
 
 const TYPE_LABELS = { IN: "Stock In", OUT: "Stock Out", ADJUST: "Adjustment" };
@@ -81,6 +82,24 @@ const Movements = () => {
     setToDate("");
   };
 
+  const exportExcel = () => {
+    if (filtered.length === 0) return;
+    const ws = XLSX.utils.json_to_sheet(
+      filtered.map((m) => ({
+        Date: new Date(m.date).toLocaleString("en-IN"),
+        Product: m.productName,
+        Type: TYPE_LABELS[m.type] ?? m.type,
+        Change: m.change,
+        "Balance After": m.balanceAfter,
+        Reason: m.reason || "",
+      }))
+    );
+    ws["!cols"] = [20, 24, 14, 8, 14, 24].map((w) => ({ wch: w }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Stock Movements");
+    XLSX.writeFile(wb, `stock-movements-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
+
   const cards = [
     { l: "Total Entries", v: movements.length, c: "#8b5cf6", s: "all time" },
     { l: "Units Received", v: stats.inUnits.toLocaleString("en-IN"), c: "#34d399", s: "stock in" },
@@ -95,6 +114,14 @@ const Movements = () => {
           <h1>Stock Movements</h1>
           <p>A full record of every stock change, newest first.</p>
         </div>
+        <button
+          type="button"
+          className="pg-primary"
+          onClick={exportExcel}
+          disabled={filtered.length === 0}
+        >
+          📥 Export Excel
+        </button>
       </header>
 
       <div className="pg-stats">
