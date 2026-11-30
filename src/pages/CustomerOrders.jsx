@@ -79,17 +79,17 @@ const CustomerOrders = () => {
   };
 
   const runDispatch = () => {
-    if (!pending || typeof dispatchOrder !== "function") {
-      toast.error("Dispatch action is unavailable.");
-      addLog({
-        action: "UPDATE",
-        module: "Customer Orders",
-        details: `Dispatched order ${order.id} for ${order.customerName}`,
-      });
-      setPending(null);
-      return;
-    }
-    const order = pending;
+  if (!pending || typeof dispatchOrder !== "function") {
+    toast.error("Dispatch action is unavailable.");
+    setPending(null);
+    return;
+  }
+  const order = pending;
+  addLog({
+    action: "UPDATE",
+    module: "Customer Orders",
+    details: `Dispatched order ${order.id} for ${order.customerName}`,
+  });
     const result = dispatchOrder(order.id);
     setRowError((previous) => ({
       ...previous,
