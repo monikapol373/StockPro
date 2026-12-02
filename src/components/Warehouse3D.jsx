@@ -1,6 +1,6 @@
 import React, { useRef, Suspense } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Html } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Html } from "@react-three/drei";
 
 const TONE = { good: "#34d399", warn: "#fb923c", bad: "#f43f5e" };
 const SPOTS = [[-3.6, -2.2], [3.6, -2.2], [-3.6, 2.2], [3.6, 2.2]];
@@ -93,6 +93,23 @@ const Forklift = () => {
   );
 };
 
+// Auto rotate camera — OrbitControls replace
+const AutoRotateCamera = () => {
+  const { camera } = useThree();
+  const angle = useRef(0);
+  const RADIUS = 18;
+  const HEIGHT = 9;
+
+  useFrame((_, delta) => {
+    angle.current += delta * 0.08;
+    camera.position.x = Math.sin(angle.current) * RADIUS;
+    camera.position.z = Math.cos(angle.current) * RADIUS;
+    camera.position.y = HEIGHT;
+    camera.lookAt(0, 1, 0);
+  });
+  return null;
+};
+
 const Truck = () => (
   <group position={[-9.2, 0, 0]}>
     <mesh position={[0, 1.05, 0]}>
@@ -153,20 +170,13 @@ export default function Warehouse3D({ zones = [], onZone = () => {} }) {
           <fog attach="fog" args={["#0a0a2c", 22, 48]} />
           <ambientLight intensity={0.7} />
           <directionalLight position={[6, 10, 5]} intensity={1.4} />
+          <AutoRotateCamera />
           <Shell />
           <Truck />
           <Forklift />
           {zones.slice(0, 4).map((z, i) => (
             <Zone key={z.name} zone={z} pos={SPOTS[i]} onZone={onZone} />
           ))}
-          <OrbitControls
-            enablePan={false}
-            enableZoom={false}
-            minPolarAngle={0.6}
-            maxPolarAngle={1.35}
-            autoRotate
-            autoRotateSpeed={0.5}
-          />
         </Canvas>
       </Suspense>
     </div>
