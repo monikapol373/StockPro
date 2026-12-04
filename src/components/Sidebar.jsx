@@ -6,7 +6,7 @@ import Logo from "./Logo";
 import useAlertCount from "../hooks/useAlertCount";
 
 const Sidebar = ({ open, onNavigate }) => {
-  const { user, logout, isAdmin } = useContext(AuthContext);
+  const { user, logout, isAdmin, isManager } = useContext(AuthContext);
   const navigate = useNavigate();
   const alertCount = useAlertCount();
 
