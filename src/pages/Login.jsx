@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import AuthContext from "../context/AuthContext";
 import AuthShell, { Field } from "../components/AuthShell";
+import { useAuditLog } from "../context/AuditLogContext";
 
 const REMEMBER_KEY = "sp_remember_email";
 const getRemembered = () => {
@@ -10,6 +11,7 @@ const getRemembered = () => {
 
 const Login = () => {
   const { user, login } = useContext(AuthContext);
+  const { addLog } = useAuditLog();
   const navigate = useNavigate();
   const location = useLocation();
   const justRegistered = location.state?.registered;
@@ -31,6 +33,14 @@ const Login = () => {
     const res = await login(form);
     setLoading(false);
     if (!res.ok) return setError(res.error);
+    // Audit log — Login.jsx मध्ये करतो कारण AuthContext मध्ये AuditLog वापरता येत नाही
+    try {
+      addLog({
+        action: "LOGIN",
+        module: "Auth",
+        details: `${form.email} logged in`,
+      });
+    } catch { /* ignore */ }
     try {
       if (remember) localStorage.setItem(REMEMBER_KEY, form.email.trim().toLowerCase());
       else localStorage.removeItem(REMEMBER_KEY);

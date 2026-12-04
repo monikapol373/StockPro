@@ -30,7 +30,6 @@ export const AuthProvider = ({ children }) => {
         return { ok: false, error: err.message };
       }
     }
-    // fallback
     return { ok: false, error: "Server not available." };
   };
 
@@ -42,12 +41,6 @@ export const AuthProvider = ({ children }) => {
         const session = { name: data.name, email: data.email, role: data.role };
         sessionStorage.setItem(SESSION_USER, JSON.stringify(session));
         setUser(session);
-        addLog &&
-          addLog({
-            action: "LOGIN",
-            module: "Auth",
-            details: `${data.name} logged in`,
-          });
         return { ok: true };
       } catch (err) {
         return { ok: false, error: err.message };
