@@ -24,21 +24,20 @@ export function buildAuthRoutes(readBody, send, HttpError) {
     const existing = await User.findOne({ email: mail });
     if (existing) throw new HttpError(409, "This email is already registered.");
 
-    // Pehla user admin hoil automatically
     const userCount = await User.countDocuments();
     const assignedRole = userCount === 0 ? "admin" : (role || "staff");
 
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-    const user = await User.create({ 
-      name: name.trim(), 
-      email: mail, 
+    const user = await User.create({
+      name: name.trim(),
+      email: mail,
       passwordHash,
       role: assignedRole
     });
 
     const token = jwt.sign(
-      { email: mail, name: name.trim(), role: assignedRole, id: user._id }, 
-      JWT_SECRET, 
+      { email: mail, name: name.trim(), role: assignedRole, id: user._id },
+      JWT_SECRET,
       { expiresIn: JWT_EXPIRY }
     );
     return send(res, 201, { ok: true, token, name: name.trim(), email: mail, role: assignedRole });
@@ -63,20 +62,30 @@ export function buildAuthRoutes(readBody, send, HttpError) {
     if (!match) throw new HttpError(401, "Wrong password.");
 
     const token = jwt.sign(
-      { email: mail, name: user.name, role: user.role, id: user._id }, 
-      JWT_SECRET, 
+      { email: mail, name: user.name, role: user.role, id: user._id },
+      JWT_SECRET,
       { expiresIn: JWT_EXPIRY }
     );
     return send(res, 200, { ok: true, token, name: user.name, email: mail, role: user.role });
   }
 
-  // Admin: sagale users bagha
+  // ✅ NEW: Current logged-in user चा fresh role देतो
+  async function handleGetMe(req, res, decoded) {
+    const user = await User.findById(decoded.id, { passwordHash: 0 });
+    if (!user) throw new HttpError(404, "User not found.");
+    if (!user.isActive) throw new HttpError(403, "Your account has been deactivated.");
+    return send(res, 200, {
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    });
+  }
+
   async function handleGetUsers(req, res) {
     const users = await User.find({}, { passwordHash: 0 });
     return send(res, 200, { users });
   }
 
-  // Admin: user cha role badla
   async function handleUpdateUser(req, res, userId) {
     const raw = await readBody(req);
     let body;
@@ -87,13 +96,13 @@ export function buildAuthRoutes(readBody, send, HttpError) {
     const update = {};
     if (role) update.role = role;
     if (typeof isActive === "boolean") update.isActive = isActive;
-    
+
     const user = await User.findByIdAndUpdate(userId, update, { new: true, select: "-passwordHash" });
     if (!user) throw new HttpError(404, "User not found.");
     return send(res, 200, { ok: true, user });
   }
 
-  return { handleRegister, handleLogin, handleGetUsers, handleUpdateUser };
+  return { handleRegister, handleLogin, handleGetMe, handleGetUsers, handleUpdateUser };
 }
 
 export function verifyToken(req) {

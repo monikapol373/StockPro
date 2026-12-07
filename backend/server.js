@@ -75,7 +75,8 @@ export function buildServer({ corsOrigin = "" } = {}) {
     res.end(text);
   };
 
-  const { handleRegister, handleLogin, handleGetUsers, handleUpdateUser } =
+  // ✅ handleGetMe पण destructure केला
+  const { handleRegister, handleLogin, handleGetMe, handleGetUsers, handleUpdateUser } =
     buildAuthRoutes(readBody, send, HttpError);
 
   const parseKey = (raw) => {
@@ -126,6 +127,16 @@ export function buildServer({ corsOrigin = "" } = {}) {
           return await handleRegister(req, res);
         if (parts[1] === "login" && req.method === "POST")
           return await handleLogin(req, res);
+
+        // ✅ NEW: GET /auth/me — fresh role fetch करतो
+        if (parts[1] === "me" && req.method === "GET") {
+          let decoded;
+          try { decoded = verifyToken(req); } catch {
+            throw new HttpError(401, "Login required.");
+          }
+          return await handleGetMe(req, res, decoded);
+        }
+
         throw new HttpError(404, "Not found.");
       }
 
