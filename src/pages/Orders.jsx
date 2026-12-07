@@ -5,6 +5,7 @@ import InventoryContext from "../context/InventoryContext";
 import SuppliersContext from "../context/SuppliersContext";
 import { getOrderStatus } from "../utils/orders";
 import { useToast } from "../context/ToastContext";
+import { useRoleGuard } from "../hooks/useRoleGuard";
 
 const emptyForm = {
   supplierId: "",
@@ -21,11 +22,11 @@ const Orders = () => {
   const toast = useToast();
   const location = useLocation();
   const navigate = useNavigate();
+  const { canEdit } = useRoleGuard();
 
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState(emptyForm);
   const [formError, setFormError] = useState("");
-
   const [receivingOrder, setReceivingOrder] = useState(null);
   const [receiveQty, setReceiveQty] = useState("");
   const [receiveError, setReceiveError] = useState("");
@@ -35,7 +36,6 @@ const Orders = () => {
     (product) => product.category !== "Finished Goods"
   );
 
-  // Prefill product and quantity when arriving from Production Planner.
   useEffect(() => {
     const draft = location.state?.purchaseOrderDraft;
     if (!draft) return;
@@ -56,20 +56,12 @@ const Orders = () => {
       toast.error("Shortage product not found in Inventory.");
     }
 
-    // Clear navigation state so refreshing won't reopen the same draft.
-    navigate(location.pathname, {
-      replace: true,
-      state: null,
-    });
+    navigate(location.pathname, { replace: true, state: null });
   }, [location.key]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
   const handleCloseModal = () => {
@@ -81,38 +73,31 @@ const Orders = () => {
   const nextOrderId = () => {
     const max = orders.reduce((maximum, order) => {
       const number = parseInt(String(order.id).replace(/\D/g, ""), 10);
-
-      return Number.isNaN(number)
-        ? maximum
-        : Math.max(maximum, number);
+      return Number.isNaN(number) ? maximum : Math.max(maximum, number);
     }, 1000);
-
     return `ORD-${max + 1}`;
   };
 
   const handleAddOrder = (event) => {
     event.preventDefault();
+    if (!canEdit()) return;
 
     const supplier = suppliers.find(
       (item) => String(item.id) === String(formData.supplierId)
     );
-
     const product = products.find(
       (item) => String(item.id) === String(formData.productId)
     );
-
     const quantity = Number(formData.quantity);
 
     if (!supplier || !product) {
       setFormError("Please select both a supplier and a product.");
       return;
     }
-
     if (!Number.isInteger(quantity) || quantity <= 0) {
       setFormError("Enter a valid whole-number quantity.");
       return;
     }
-
     if (!formData.expectedDate) {
       setFormError("Expected delivery date is required.");
       return;
@@ -131,16 +116,14 @@ const Orders = () => {
     };
 
     setOrders((previous) => [newOrder, ...previous]);
-
     toast.success(`${newOrder.id} created`);
     handleCloseModal();
   };
 
   const openReceive = (order) => {
+    if (!canEdit()) return;
     setReceivingOrder(order);
-    setReceiveQty(
-      String(order.quantity - order.receivedQty)
-    );
+    setReceiveQty(String(order.quantity - order.receivedQty));
     setReceiveError("");
   };
 
@@ -151,17 +134,15 @@ const Orders = () => {
 
   const handleReceiveSubmit = (event) => {
     event.preventDefault();
+    if (!canEdit()) return;
 
-    const remaining =
-      receivingOrder.quantity - receivingOrder.receivedQty;
-
+    const remaining = receivingOrder.quantity - receivingOrder.receivedQty;
     const quantity = Number(receiveQty);
 
     if (!Number.isInteger(quantity) || quantity <= 0) {
       setReceiveError("Enter a valid whole number.");
       return;
     }
-
     if (quantity > remaining) {
       setReceiveError(`Cannot receive more than ${remaining} remaining.`);
       return;
@@ -182,24 +163,16 @@ const Orders = () => {
     setOrders((previous) =>
       previous.map((order) => {
         if (order.id !== receivingOrder.id) return order;
-
         const received = order.receivedQty + quantity;
-
         return {
           ...order,
           receivedQty: received,
-          receivedDate:
-            received >= order.quantity
-              ? new Date().toISOString()
-              : order.receivedDate,
+          receivedDate: received >= order.quantity ? new Date().toISOString() : order.receivedDate,
         };
       })
     );
 
-    toast.success(
-      `Received ${quantity} ${receivingOrder.productName} (${receivingOrder.id})`
-    );
-
+    toast.success(`Received ${quantity} ${receivingOrder.productName} (${receivingOrder.id})`);
     closeReceive();
   };
 
@@ -212,17 +185,11 @@ const Orders = () => {
     getOrderStatus(o) !== "Received" && o.expectedDate && o.expectedDate < todayStr;
   const countBy = (s) => orders.filter((o) => getOrderStatus(o) === s).length;
   const unitsOnOrder = orders.reduce(
-    (sum, o) => sum + Math.max(0, o.quantity - o.receivedQty),
-    0
+    (sum, o) => sum + Math.max(0, o.quantity - o.receivedQty), 0
   );
   const stats = [
     { l: "Total Orders", v: orders.length, c: "#8b5cf6", s: "all time" },
-    {
-      l: "Awaiting Delivery",
-      v: countBy("Pending") + countBy("Partially Received"),
-      c: "#3b82f6",
-      s: `${unitsOnOrder.toLocaleString("en-IN")} units on order`,
-    },
+    { l: "Awaiting Delivery", v: countBy("Pending") + countBy("Partially Received"), c: "#3b82f6", s: `${unitsOnOrder.toLocaleString("en-IN")} units on order` },
     { l: "Overdue", v: orders.filter(isOverdue).length, c: "#f43f5e", s: "past expected date" },
     { l: "Completed", v: countBy("Received"), c: "#34d399", s: "fully received" },
   ];
@@ -243,6 +210,7 @@ const Orders = () => {
           type="button"
           className="pg-primary"
           onClick={() => {
+            if (!canEdit()) return;
             setFormData(emptyForm);
             setFormError("");
             setShowModal(true);
@@ -339,102 +307,41 @@ const Orders = () => {
                 <h2>New Purchase Order</h2>
                 <p>Order stock from a supplier.</p>
               </div>
-
-              <button
-                type="button"
-                className="close-btn"
-                onClick={handleCloseModal}
-              >
-                ✕
-              </button>
+              <button type="button" className="close-btn" onClick={handleCloseModal}>✕</button>
             </div>
-
             <form onSubmit={handleAddOrder}>
               <div className="form-grid">
                 <div className="form-group full-width">
                   <label>Supplier</label>
-
-                  <select
-                    name="supplierId"
-                    value={formData.supplierId}
-                    onChange={handleChange}
-                    required
-                  >
+                  <select name="supplierId" value={formData.supplierId} onChange={handleChange} required>
                     <option value="">Select a supplier</option>
-
                     {suppliers.map((supplier) => (
-                      <option key={supplier.id} value={supplier.id}>
-                        {supplier.name}
-                      </option>
+                      <option key={supplier.id} value={supplier.id}>{supplier.name}</option>
                     ))}
                   </select>
                 </div>
-
                 <div className="form-group full-width">
                   <label>Product</label>
-
-                  <select
-                    name="productId"
-                    value={formData.productId}
-                    onChange={handleChange}
-                    required
-                  >
+                  <select name="productId" value={formData.productId} onChange={handleChange} required>
                     <option value="">Select a product</option>
-
                     {purchasable.map((product) => (
-                      <option key={product.id} value={product.id}>
-                        {product.name}
-                      </option>
+                      <option key={product.id} value={product.id}>{product.name}</option>
                     ))}
                   </select>
                 </div>
-
                 <div className="form-group">
                   <label>Quantity</label>
-
-                  <input
-                    type="number"
-                    name="quantity"
-                    value={formData.quantity}
-                    onChange={handleChange}
-                    min="1"
-                    step="1"
-                    required
-                  />
+                  <input type="number" name="quantity" value={formData.quantity} onChange={handleChange} min="1" step="1" required />
                 </div>
-
                 <div className="form-group">
                   <label>Expected Delivery</label>
-
-                  <input
-                    type="date"
-                    name="expectedDate"
-                    value={formData.expectedDate}
-                    onChange={handleChange}
-                    min={new Date().toISOString().slice(0, 10)}
-                    required
-                  />
+                  <input type="date" name="expectedDate" value={formData.expectedDate} onChange={handleChange} min={new Date().toISOString().slice(0, 10)} required />
                 </div>
               </div>
-
-              {formError && (
-                <p className="form-error" role="alert">
-                  {formError}
-                </p>
-              )}
-
+              {formError && <p className="form-error" role="alert">{formError}</p>}
               <div className="modal-actions">
-                <button
-                  type="button"
-                  className="cancel-btn"
-                  onClick={handleCloseModal}
-                >
-                  Cancel
-                </button>
-
-                <button type="submit" className="add-btn">
-                  Create Order
-                </button>
+                <button type="button" className="cancel-btn" onClick={handleCloseModal}>Cancel</button>
+                <button type="submit" className="add-btn">Create Order</button>
               </div>
             </form>
           </div>
@@ -447,62 +354,31 @@ const Orders = () => {
             <div className="modal-header">
               <div>
                 <h2>Receive Stock</h2>
-
-                <p>
-                  {receivingOrder.productName} —{" "}
-                  {receivingOrder.supplierName}
-                </p>
+                <p>{receivingOrder.productName} — {receivingOrder.supplierName}</p>
               </div>
-
-              <button
-                type="button"
-                className="close-btn"
-                onClick={closeReceive}
-              >
-                ✕
-              </button>
+              <button type="button" className="close-btn" onClick={closeReceive}>✕</button>
             </div>
-
             <form onSubmit={handleReceiveSubmit}>
               <div className="form-grid">
                 <div className="form-group full-width">
                   <label>
-                    Quantity received now (remaining:{" "}
-                    {receivingOrder.quantity - receivingOrder.receivedQty})
+                    Quantity received now (remaining: {receivingOrder.quantity - receivingOrder.receivedQty})
                   </label>
-
                   <input
                     type="number"
                     value={receiveQty}
                     onChange={(event) => setReceiveQty(event.target.value)}
                     min="1"
-                    max={
-                      receivingOrder.quantity - receivingOrder.receivedQty
-                    }
+                    max={receivingOrder.quantity - receivingOrder.receivedQty}
                     step="1"
                     required
                   />
                 </div>
               </div>
-
-              {receiveError && (
-                <p className="form-error" role="alert">
-                  {receiveError}
-                </p>
-              )}
-
+              {receiveError && <p className="form-error" role="alert">{receiveError}</p>}
               <div className="modal-actions">
-                <button
-                  type="button"
-                  className="cancel-btn"
-                  onClick={closeReceive}
-                >
-                  Cancel
-                </button>
-
-                <button type="submit" className="add-btn">
-                  Confirm Receipt
-                </button>
+                <button type="button" className="cancel-btn" onClick={closeReceive}>Cancel</button>
+                <button type="submit" className="add-btn">Confirm Receipt</button>
               </div>
             </form>
           </div>

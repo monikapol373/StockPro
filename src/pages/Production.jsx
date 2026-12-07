@@ -6,6 +6,7 @@ import InventoryContext from "../context/InventoryContext";
 import { calculateMaxProducible } from "../utils/bom";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useToast } from "../context/ToastContext";
+import { useRoleGuard } from "../hooks/useRoleGuard";
 
 const Production = () => {
   const {
@@ -21,6 +22,7 @@ const Production = () => {
   const toast = useToast();
   const location = useLocation();
   const navigate = useNavigate();
+  const { canEdit } = useRoleGuard();
 
   const [showModal, setShowModal] = useState(false);
   const [bomId, setBomId] = useState("");
@@ -29,11 +31,8 @@ const Production = () => {
   const [rowError, setRowError] = useState({});
   const [pending, setPending] = useState(null);
 
-  // Auto-fill production details when navigating from Customer Orders / Planner.
   useEffect(() => {
     const request = location.state;
-
-    // Draft coming from the Production Planner.
     const draft = request?.productionOrderDraft;
 
     if (draft?.bomId) {
@@ -47,20 +46,12 @@ const Production = () => {
 
     if (!request?.productId) return;
 
-    const matchingBom = boms.find(
-      (bom) => bom.finishedProductId === request.productId
-    );
+    const matchingBom = boms.find((bom) => bom.finishedProductId === request.productId);
 
     setBomId(matchingBom?.id || "");
     setTargetQty(String(request.targetQty || ""));
     setShowModal(true);
-
-    setFormError(
-      matchingBom
-        ? ""
-        : "No BOM exists for this finished product. Create its BOM first."
-    );
-
+    setFormError(matchingBom ? "" : "No BOM exists for this finished product. Create its BOM first.");
     navigate(location.pathname, { replace: true, state: null });
   }, [location.state, location.pathname, boms, navigate]);
 
@@ -72,47 +63,27 @@ const Production = () => {
   };
 
   const selectedBom = boms.find((item) => item.id === bomId);
-
-  const preview = selectedBom
-    ? calculateMaxProducible(selectedBom, products)
-    : null;
-
+  const preview = selectedBom ? calculateMaxProducible(selectedBom, products) : null;
   const materialReport =
-    selectedBom &&
-    Number.isInteger(Number(targetQty)) &&
-    Number(targetQty) > 0
-      ? checkMaterialAvailability({
-          bom: selectedBom,
-          targetQty: Number(targetQty),
-        })
+    selectedBom && Number.isInteger(Number(targetQty)) && Number(targetQty) > 0
+      ? checkMaterialAvailability({ bom: selectedBom, targetQty: Number(targetQty) })
       : null;
 
   const handleCreate = (event) => {
     event.preventDefault();
+    if (!canEdit()) return;
 
     const bom = boms.find((item) => item.id === bomId);
-
-    if (!bom) {
-      setFormError("Select a BOM.");
-      return;
-    }
+    if (!bom) { setFormError("Select a BOM."); return; }
 
     const quantity = Number(targetQty);
-
     if (!Number.isInteger(quantity) || quantity < 1) {
       setFormError("Target quantity must be a whole number of at least 1.");
       return;
     }
 
-    const result = createProductionOrder({
-      bom,
-      targetQty: quantity,
-    });
-
-    if (!result.ok) {
-      setFormError(result.error);
-      return;
-    }
+    const result = createProductionOrder({ bom, targetQty: quantity });
+    if (!result.ok) { setFormError(result.error); return; }
 
     toast.success("Production order created");
     closeModal();
@@ -120,19 +91,18 @@ const Production = () => {
 
   const runPending = () => {
     if (!pending) return;
+    if (!canEdit()) return;
 
     const { type, order } = pending;
     let result;
 
     if (type === "start") {
       const bom = boms.find((item) => item.id === order.bomId);
-
       if (!bom) {
         toast.error("The BOM for this production order was not found.");
         setPending(null);
         return;
       }
-
       result = startProduction(order.id, bom);
     } else {
       result = completeProduction(order.id);
@@ -173,7 +143,11 @@ const Production = () => {
           <h1>Production Orders</h1>
           <p>Plan production, check material availability, and release finished goods.</p>
         </div>
-        <button type="button" className="pg-primary" onClick={() => setShowModal(true)}>
+        <button
+          type="button"
+          className="pg-primary"
+          onClick={() => { if (canEdit()) setShowModal(true); }}
+        >
           + New Production Order
         </button>
       </header>
@@ -222,12 +196,20 @@ const Production = () => {
 
               <div className="wo-foot">
                 {order.status === "Planned" && (
-                  <button type="button" className="pg-primary" onClick={() => setPending({ type: "start", order })}>
+                  <button
+                    type="button"
+                    className="pg-primary"
+                    onClick={() => { if (canEdit()) setPending({ type: "start", order }); }}
+                  >
                     Start production
                   </button>
                 )}
                 {order.status === "In Progress" && (
-                  <button type="button" className="pg-primary" onClick={() => setPending({ type: "complete", order })}>
+                  <button
+                    type="button"
+                    className="pg-primary"
+                    onClick={() => { if (canEdit()) setPending({ type: "complete", order }); }}
+                  >
                     Mark complete
                   </button>
                 )}
@@ -243,11 +225,7 @@ const Production = () => {
 
       <ConfirmDialog
         open={!!pending}
-        title={
-          pending?.type === "start"
-            ? "Start production?"
-            : "Complete production?"
-        }
+        title={pending?.type === "start" ? "Start production?" : "Complete production?"}
         message={
           pending?.type === "start"
             ? `Raw materials for ${pending?.order.targetQty} x ${pending?.order.finishedProductName} will be consumed from stock.`
@@ -266,41 +244,22 @@ const Production = () => {
                 <h2>New Production Order</h2>
                 <p>Choose what to build and how many.</p>
               </div>
-
-              <button
-                type="button"
-                className="close-btn"
-                onClick={closeModal}
-                aria-label="Close form"
-              >
-                ✕
-              </button>
+              <button type="button" className="close-btn" onClick={closeModal} aria-label="Close form">✕</button>
             </div>
 
             <form onSubmit={handleCreate}>
               <div className="form-grid">
                 <div className="form-group full-width">
                   <label htmlFor="production-bom">Bill of Materials</label>
-
-                  <select
-                    id="production-bom"
-                    value={bomId}
-                    onChange={(event) => setBomId(event.target.value)}
-                    required
-                  >
+                  <select id="production-bom" value={bomId} onChange={(event) => setBomId(event.target.value)} required>
                     <option value="">Select a product to build</option>
-
                     {boms.map((bom) => (
-                      <option key={bom.id} value={bom.id}>
-                        {bom.finishedProductName}
-                      </option>
+                      <option key={bom.id} value={bom.id}>{bom.finishedProductName}</option>
                     ))}
                   </select>
                 </div>
-
                 <div className="form-group full-width">
                   <label htmlFor="production-quantity">Target Quantity</label>
-
                   <input
                     id="production-quantity"
                     type="number"
@@ -310,11 +269,9 @@ const Production = () => {
                     step="1"
                     required
                   />
-
                   {preview && (
                     <small className={`mr-hint ${preview.maxUnits > 0 ? "good" : "bad"}`}>
-                      Currently producible: {preview.maxUnits} units (limited
-                      by {preview.limitingComponent || "N/A"})
+                      Currently producible: {preview.maxUnits} units (limited by {preview.limitingComponent || "N/A"})
                     </small>
                   )}
                 </div>
@@ -331,11 +288,7 @@ const Production = () => {
                   <table className="mr-table">
                     <thead>
                       <tr>
-                        <th>Material</th>
-                        <th>Required</th>
-                        <th>Available</th>
-                        <th>Missing</th>
-                        <th>Result</th>
+                        <th>Material</th><th>Required</th><th>Available</th><th>Missing</th><th>Result</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -347,11 +300,7 @@ const Production = () => {
                           <td>{material.missingQty}</td>
                           <td>
                             <span className={`pg-pill ${material.sufficient ? "good" : "bad"}`}>
-                              {material.sufficient
-                                ? "Available"
-                                : material.productFound
-                                ? "Shortage"
-                                : "Not in inventory"}
+                              {material.sufficient ? "Available" : material.productFound ? "Shortage" : "Not in inventory"}
                             </span>
                           </td>
                         </tr>
@@ -360,24 +309,12 @@ const Production = () => {
                   </table>
                 </div>
               )}
-              {formError && (
-                <p className="form-error" role="alert">
-                  {formError}
-                </p>
-              )}
+
+              {formError && <p className="form-error" role="alert">{formError}</p>}
 
               <div className="modal-actions">
-                <button
-                  className="cancel-btn"
-                  type="button"
-                  onClick={closeModal}
-                >
-                  Cancel
-                </button>
-
-                <button type="submit" className="add-btn">
-                  Create Order
-                </button>
+                <button className="cancel-btn" type="button" onClick={closeModal}>Cancel</button>
+                <button type="submit" className="add-btn">Create Order</button>
               </div>
             </form>
           </div>

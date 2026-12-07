@@ -5,6 +5,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import { getOrderStatus } from "../utils/orders";
 import { calculateSupplierRisk } from "../utils/supplierRisk";
 import { useToast } from "../context/ToastContext";
+import { useRoleGuard } from "../hooks/useRoleGuard";
 
 const emptyForm = { name: "", contactPerson: "", phone: "", email: "", status: "Active" };
 
@@ -36,6 +37,7 @@ const Suppliers = () => {
   const { suppliers = [], setSuppliers } = useContext(SuppliersContext);
   const { orders = [] } = useContext(OrdersContext);
   const toast = useToast();
+  const { canEdit } = useRoleGuard();
 
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -59,6 +61,7 @@ const Suppliers = () => {
   };
 
   const openAddModal = () => {
+    if (!canEdit()) return;
     setEditingSupplier(null);
     setFormData(emptyForm);
     setFormError("");
@@ -67,6 +70,7 @@ const Suppliers = () => {
   };
 
   const handleEdit = (supplier) => {
+    if (!canEdit()) return;
     setEditingSupplier(supplier);
     setFormData({
       name: supplier.name,
@@ -89,6 +93,7 @@ const Suppliers = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!canEdit()) return;
     const name = formData.name.trim();
     const contactPerson = formData.contactPerson.trim();
     const phone = formData.phone.trim();
@@ -118,6 +123,7 @@ const Suppliers = () => {
   };
 
   const requestDelete = (supplier) => {
+    if (!canEdit()) return;
     const openOrders = orders.filter(
       (o) => o.supplierId === supplier.id && getOrderStatus(o) !== "Received"
     );
@@ -229,7 +235,6 @@ const Suppliers = () => {
                 <small>{risk.totalOrders > 0 ? `${risk.totalOrders} order(s) placed` : "No orders yet"}</small>
               </div>
 
-              {/* Star Rating */}
               <StarRating stars={stars} />
 
               {risk.totalOrders > 0 && (

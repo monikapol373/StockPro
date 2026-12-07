@@ -7,6 +7,7 @@ import { useToast } from "../context/ToastContext";
 import InvoiceModal from "../components/InvoicePDF";
 import { useAuditLog } from "../context/AuditLogContext";
 import PaymentQR from "../components/PaymentQR";
+import { useRoleGuard } from "../hooks/useRoleGuard";
 
 const CustomerOrders = () => {
   const ctx = useContext(CustomerOrdersContext);
@@ -17,6 +18,7 @@ const CustomerOrders = () => {
   const toast = useToast();
   const navigate = useNavigate();
   const { addLog } = useAuditLog();
+  const { canEdit } = useRoleGuard();
 
   const [showModal, setShowModal] = useState(false);
   const [customerName, setCustomerName] = useState("");
@@ -30,8 +32,7 @@ const CustomerOrders = () => {
   const [paymentOrder, setPaymentOrder] = useState(null);
 
   const finishedGoods = products.filter(
-    (product) =>
-      String(product.category || "").trim().toLowerCase() === "finished goods"
+    (product) => String(product.category || "").trim().toLowerCase() === "finished goods"
   );
 
   const closeModal = () => {
@@ -44,6 +45,8 @@ const CustomerOrders = () => {
 
   const handleCreate = (event) => {
     event.preventDefault();
+    if (!canEdit()) return;
+
     const name = customerName.trim();
     const qty = Number(quantity);
     if (!name) { setFormError("Customer name is required."); return; }
@@ -54,12 +57,9 @@ const CustomerOrders = () => {
     }
     const result = createCustomerOrder({ customerName: name, productId, quantity: qty });
     if (!result.ok) { setFormError(result.error); return; }
+
     toast.success("Customer order created");
-    addLog({
-      action: "CREATE",
-      module: "Customer Orders",
-      details: `Created order for ${name} — ${qty} units`,
-    });
+    addLog({ action: "CREATE", module: "Customer Orders", details: `Created order for ${name} — ${qty} units` });
     closeModal();
   };
 
@@ -69,17 +69,12 @@ const CustomerOrders = () => {
       setPending(null);
       return;
     }
+    if (!canEdit()) return;
+
     const order = pending;
-    addLog({
-      action: "UPDATE",
-      module: "Customer Orders",
-      details: `Dispatched order ${order.id} for ${order.customerName}`,
-    });
+    addLog({ action: "UPDATE", module: "Customer Orders", details: `Dispatched order ${order.id} for ${order.customerName}` });
     const result = dispatchOrder(order.id);
-    setRowError((previous) => ({
-      ...previous,
-      [order.id]: result.ok ? null : result.error,
-    }));
+    setRowError((previous) => ({ ...previous, [order.id]: result.ok ? null : result.error }));
     if (result.ok) {
       toast.success(`${order.id} dispatched. Stock updated`);
     } else {
@@ -90,11 +85,7 @@ const CustomerOrders = () => {
 
   const planProduction = (order) => {
     navigate("/production", {
-      state: {
-        productId: order.productId,
-        targetQty: order.quantity,
-        customerOrderId: order.id,
-      },
+      state: { productId: order.productId, targetQty: order.quantity, customerOrderId: order.id },
     });
   };
 
@@ -122,20 +113,18 @@ const CustomerOrders = () => {
   ];
 
   const countOf = (k) =>
-    rows.filter(
-      (r) =>
-        k === "all" ||
-        (k === "ready" && r.ready) ||
-        (k === "production" && r.needsProduction) ||
-        (k === "done" && r.done)
+    rows.filter((r) =>
+      k === "all" ||
+      (k === "ready" && r.ready) ||
+      (k === "production" && r.needsProduction) ||
+      (k === "done" && r.done)
     ).length;
 
-  const visible = rows.filter(
-    (r) =>
-      filter === "all" ||
-      (filter === "ready" && r.ready) ||
-      (filter === "production" && r.needsProduction) ||
-      (filter === "done" && r.done)
+  const visible = rows.filter((r) =>
+    filter === "all" ||
+    (filter === "ready" && r.ready) ||
+    (filter === "production" && r.needsProduction) ||
+    (filter === "done" && r.done)
   );
 
   const stats = [
@@ -152,7 +141,11 @@ const CustomerOrders = () => {
           <h1>Customer Orders</h1>
           <p>Manage customer orders and dispatch finished goods.</p>
         </div>
-        <button type="button" className="pg-primary" onClick={() => setShowModal(true)}>
+        <button
+          type="button"
+          className="pg-primary"
+          onClick={() => { if (canEdit()) setShowModal(true); }}
+        >
           + New Customer Order
         </button>
       </header>
@@ -169,21 +162,14 @@ const CustomerOrders = () => {
 
       <div className="pg-chips">
         {FILTERS.map(([k, label]) => (
-          <button
-            type="button"
-            key={k}
-            className={filter === k ? "on" : ""}
-            onClick={() => setFilter(k)}
-          >
+          <button type="button" key={k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)}>
             {label} <em className="co-n">{countOf(k)}</em>
           </button>
         ))}
       </div>
 
       {customerOrders.length === 0 && (
-        <div className="pg-empty">
-          No customer orders yet. Click "+ New Customer Order" to add one.
-        </div>
+        <div className="pg-empty">No customer orders yet. Click "+ New Customer Order" to add one.</div>
       )}
       {customerOrders.length > 0 && visible.length === 0 && (
         <div className="pg-empty">No orders in this view.</div>
@@ -192,15 +178,9 @@ const CustomerOrders = () => {
       <div className="co-list">
         {visible.map((r) => {
           const { order } = r;
-          const pct = r.required
-            ? Math.min(100, (r.availableStock / r.required) * 100)
-            : 100;
+          const pct = r.required ? Math.min(100, (r.availableStock / r.required) * 100) : 100;
           const initials = String(order.customerName || "?")
-            .split(/\s+/)
-            .slice(0, 2)
-            .map((w) => w[0])
-            .join("")
-            .toUpperCase();
+            .split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
           return (
             <article
@@ -226,21 +206,14 @@ const CustomerOrders = () => {
                       <span>Required <b>{r.required}</b></span>
                     </div>
                     <div className="co-bar">
-                      <i
-                        className={r.needsProduction ? "warn" : "good"}
-                        style={{ width: `${pct}%` }}
-                      />
+                      <i className={r.needsProduction ? "warn" : "good"} style={{ width: `${pct}%` }} />
                     </div>
                   </>
                 )}
               </div>
               <div className="co-act">
                 {r.needsProduction && (
-                  <button
-                    type="button"
-                    className="pg-primary sm"
-                    onClick={() => planProduction(order)}
-                  >
+                  <button type="button" className="pg-primary sm" onClick={() => planProduction(order)}>
                     Plan Production
                   </button>
                 )}
@@ -248,25 +221,17 @@ const CustomerOrders = () => {
                   <button
                     type="button"
                     className="pg-primary sm"
-                    onClick={() => setPending(order)}
+                    onClick={() => { if (canEdit()) setPending(order); }}
                   >
                     Dispatch
                   </button>
                 )}
                 {r.done && (
                   <>
-                    <button
-                      type="button"
-                      className="pg-ghost sm"
-                      onClick={() => setInvoiceOrder({ order, product: r.product })}
-                    >
+                    <button type="button" className="pg-ghost sm" onClick={() => setInvoiceOrder({ order, product: r.product })}>
                       🧾 Invoice
                     </button>
-                    <button
-                      type="button"
-                      className="pg-primary sm"
-                      onClick={() => setPaymentOrder({ order, product: r.product })}
-                    >
+                    <button type="button" className="pg-primary sm" onClick={() => setPaymentOrder({ order, product: r.product })}>
                       💳 Payment
                     </button>
                   </>
@@ -290,19 +255,10 @@ const CustomerOrders = () => {
       />
 
       {invoiceOrder && (
-        <InvoiceModal
-          order={invoiceOrder.order}
-          product={invoiceOrder.product}
-          onClose={() => setInvoiceOrder(null)}
-        />
+        <InvoiceModal order={invoiceOrder.order} product={invoiceOrder.product} onClose={() => setInvoiceOrder(null)} />
       )}
-
       {paymentOrder && (
-        <PaymentQR
-          order={paymentOrder.order}
-          product={paymentOrder.product}
-          onClose={() => setPaymentOrder(null)}
-        />
+        <PaymentQR order={paymentOrder.order} product={paymentOrder.product} onClose={() => setPaymentOrder(null)} />
       )}
 
       {showModal && (
@@ -319,23 +275,11 @@ const CustomerOrders = () => {
               <div className="form-grid">
                 <div className="form-group full-width">
                   <label htmlFor="customer-name">Customer Name</label>
-                  <input
-                    id="customer-name"
-                    type="text"
-                    value={customerName}
-                    onChange={(event) => setCustomerName(event.target.value)}
-                    placeholder="Enter customer name"
-                    required
-                  />
+                  <input id="customer-name" type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Enter customer name" required />
                 </div>
                 <div className="form-group full-width">
                   <label htmlFor="customer-product">Product</label>
-                  <select
-                    id="customer-product"
-                    value={productId}
-                    onChange={(event) => setProductId(event.target.value)}
-                    required
-                  >
+                  <select id="customer-product" value={productId} onChange={(e) => setProductId(e.target.value)} required>
                     <option value="">Select a finished product</option>
                     {finishedGoods.map((product) => (
                       <option key={product.id} value={product.id}>
@@ -351,15 +295,7 @@ const CustomerOrders = () => {
                 </div>
                 <div className="form-group">
                   <label htmlFor="customer-quantity">Quantity</label>
-                  <input
-                    id="customer-quantity"
-                    type="number"
-                    value={quantity}
-                    onChange={(event) => setQuantity(event.target.value)}
-                    min="1"
-                    step="1"
-                    required
-                  />
+                  <input id="customer-quantity" type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} min="1" step="1" required />
                 </div>
               </div>
               {formError && <p className="form-error">{formError}</p>}
