@@ -20,6 +20,9 @@ const Register = () => {
   const [error, setError] = useState("");
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
+  // ✅ Registration success state
+  const [verified, setVerified] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState("");
 
   if (user) return <Navigate to="/" replace />;
 
@@ -36,8 +39,39 @@ const Register = () => {
     const res = await register(form);
     setLoading(false);
     if (!res.ok) return setError(res.error);
-    navigate("/", { replace: true });
+
+    // ✅ Admin (first user) ला direct dashboard वर जातो
+    if (res.token) {
+      navigate("/", { replace: true });
+      return;
+    }
+
+    // ✅ बाकी users ला "Check your email" message दाखवतो
+    setRegisteredEmail(form.email);
+    setVerified(true);
   };
+
+  // ✅ Email verification message screen
+  if (verified) {
+    return (
+      <AuthShell>
+        <div className="au-verify-box">
+          <div className="au-verify-icon">📧</div>
+          <h2>Check your email!</h2>
+          <p className="au-sub">
+            We sent a verification link to
+          </p>
+          <p className="au-verify-email">{registeredEmail}</p>
+          <p className="au-sub" style={{ marginTop: "0.5rem" }}>
+            Click the link in the email to activate your account. Check your spam folder if you don't see it.
+          </p>
+          <Link to="/login" className="au-btn" style={{ display: "block", textAlign: "center", marginTop: "1.5rem" }}>
+            Go to Login
+          </Link>
+        </div>
+      </AuthShell>
+    );
+  }
 
   return (
     <AuthShell>

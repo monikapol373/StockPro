@@ -23,6 +23,7 @@ import SmartReorder from "./pages/SmartReorder";
 import UserManagement from "./pages/UserManagement";
 import AuditLog from "./pages/AuditLog";
 import CustomerPortal from "./pages/CustomerPortal";
+import VerifyEmail from "./pages/VerifyEmail";
 
 const App = () => {
   return (
@@ -31,6 +32,7 @@ const App = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/track" element={<CustomerPortal />} />
+      <Route path="/verify-email" element={<VerifyEmail />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
@@ -51,8 +53,8 @@ const App = () => {
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/reorder" element={<SmartReorder />} />
           <Route path="/users" element={<UserManagement />} />
+          <Route path="/audit-log" element={<AuditLog />} />
           <Route path="*" element={<Navigate to="/" replace />} />
-          <Route path="/audit-log" element={<AuditLog/>}/>
         </Route>
       </Route>
     </Routes>
